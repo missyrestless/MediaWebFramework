@@ -26,6 +26,17 @@ close_table() {
   esac
 }
 
+# Setup SyncMedia script if it does not already exist
+[ -f Scripts/SyncMedia ] || {
+  if [ -f Scripts/SyncMedia.template ]; then
+    cp Scripts/SyncMedia.template Scripts/SyncMedia
+    chmod 755 Scripts/SyncMedia
+    echo "INFO: customize Scripts/SyncMedia if you wish to automate rsync'd replication of media"
+  else
+    echo "WARNING: could not locate Scripts/SyncMedia.template"
+  fi
+}
+
 echo "# Media Web" > ${MD}
 
 # Table of AI Music artists
