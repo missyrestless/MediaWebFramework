@@ -2,6 +2,9 @@
 #
 # mkreadmes - generate readmes from media files
 
+# Output markdown filename
+MD="MEDIA.md"
+
 SCRIPT_PATH="$(
   cd "$(dirname "$0")"
   pwd -P
@@ -15,37 +18,32 @@ cd ..
 close_table() {
   case $1 in
     1)
-      printf "| | |\n" >> README.md
+      printf "| | |\n" >> ${MD}
       ;;
     2)
-      printf "| |\n" >> README.md
+      printf "| |\n" >> ${MD}
       ;;
   esac
 }
 
-[ -f preamble ] || {
-  echo "ERROR: could not locate preamble file. Exiting."
-  exit 1
-}
-
-cp preamble README.md
+echo "# Media Web" > ${MD}
 
 # Table of AI Music artists
-echo "## [AI Generated Music](Music/README.md)" >> README.md
-echo "" >> README.md
-echo "- [All AI Generated Music](Music/README.md)" >> README.md
-echo "" >> README.md
-echo "| Artist Folder | Artist Folder | Artist Folder |" >> README.md
-echo "| ------------- | ------------- | ------------- |" >> README.md
+echo "## [AI Generated Music](Music/README.md)" >> ${MD}
+echo "" >> ${MD}
+echo "- [All AI Generated Music](Music/README.md)" >> ${MD}
+echo "" >> ${MD}
+echo "| Artist Folder | Artist Folder | Artist Folder |" >> ${MD}
+echo "| ------------- | ------------- | ------------- |" >> ${MD}
 numcol=0
 while IFS= read -r i; do
   [ "$i" == "Music/tmp" ] && continue
   [ "$i" == "Music" ] && continue
   avi=$(basename "$i")
-  printf "| [${avi} Songs](<$i/README.md>) " >> README.md
+  printf "| [${avi} Songs](<$i/README.md>) " >> ${MD}
   ((numcol++))
   [ ${numcol} -eq 3 ] && {
-    printf "|\n" >> README.md
+    printf "|\n" >> ${MD}
     numcol=0
   }
 done < <(find -L Music -type d | sort)
@@ -53,14 +51,14 @@ close_table ${numcol}
 [ -x Scripts/Music/mkreadme ] && Scripts/Music/mkreadme
 
 # Table of AI Video models
-echo "" >> README.md
-echo "## [AI Generated Video](Movies/README.md)" >> README.md
-echo "" >> README.md
-echo "- [All AI Generated Videos](Movies/README.md)" >> README.md
-echo "- [Slideshow of All Videos](Movies/slides.html)" >> README.md
-echo "" >> README.md
-echo "| Avatar Videos | Video Slideshow | Avatar Videos | Video Slideshow |" >> README.md
-echo "| ------------- | --------------- | ------------- | --------------- |" >> README.md
+echo "" >> ${MD}
+echo "## [AI Generated Video](Movies/README.md)" >> ${MD}
+echo "" >> ${MD}
+echo "- [All AI Generated Videos](Movies/README.md)" >> ${MD}
+echo "- [Slideshow of All Videos](Movies/slides.html)" >> ${MD}
+echo "" >> ${MD}
+echo "| Avatar Videos | Video Slideshow | Avatar Videos | Video Slideshow |" >> ${MD}
+echo "| ------------- | --------------- | ------------- | --------------- |" >> ${MD}
 numcol=0
 while IFS= read -r i; do
   [ "$i" == "Movies/tmp" ] && continue
@@ -68,41 +66,41 @@ while IFS= read -r i; do
   avi=$(basename "$i")
   [ "${avi}" == "Thumbs" ] && continue
   if [ "${avi}" == "Slideshows" ]; then
-    printf "| [Slideshow Videos](<$i/README.md>) |  " >> README.md
+    printf "| [Slideshow Videos](<$i/README.md>) |  " >> ${MD}
   else
-    printf "| [${avi} Videos](<$i/README.md>) | [${avi} Video Slideshow](<$i/slides.html>) " >> README.md
+    printf "| [${avi} Videos](<$i/README.md>) | [${avi} Video Slideshow](<$i/slides.html>) " >> ${MD}
   fi
   ((numcol++))
   [ ${numcol} -eq 2 ] && {
-    printf "|\n" >> README.md
+    printf "|\n" >> ${MD}
     numcol=0
   }
 done < <(find -L Movies -type d | sort)
 close_table ${numcol}
-echo "" >> README.md
+echo "" >> ${MD}
 [ -x Scripts/Movies/mkreadme ] && Scripts/Movies/mkreadme
 
 # Table of AI Image models
-echo "" >> README.md
-echo "## [AI Generated Images](Pictures/README.md)" >> README.md
-echo "" >> README.md
-echo "- [All AI Generated Images](Pictures/README.md)" >> README.md
-echo "- [Slideshow of All Images](Pictures/slides.html)" >> README.md
-echo "" >> README.md
-echo "| Avatar Images | Avatar Slideshow | Avatar Images | Avatar Slideshow |" >> README.md
-echo "| ------------- | ---------------- | ------------- | ---------------- |" >> README.md
+echo "" >> ${MD}
+echo "## [AI Generated Images](Pictures/README.md)" >> ${MD}
+echo "" >> ${MD}
+echo "- [All AI Generated Images](Pictures/README.md)" >> ${MD}
+echo "- [Slideshow of All Images](Pictures/slides.html)" >> ${MD}
+echo "" >> ${MD}
+echo "| Avatar Images | Avatar Slideshow | Avatar Images | Avatar Slideshow |" >> ${MD}
+echo "| ------------- | ---------------- | ------------- | ---------------- |" >> ${MD}
 numcol=0
 while IFS= read -r i; do
   [ "$i" == "Pictures/tmp" ] && continue
   [ "$i" == "Pictures" ] && continue
   avi=$(basename "$i")
-  printf "| [${avi} Images](<$i/README.md>) | [${avi} Slideshow](<$i/slides.html>) " >> README.md
+  printf "| [${avi} Images](<$i/README.md>) | [${avi} Slideshow](<$i/slides.html>) " >> ${MD}
   ((numcol++))
   [ ${numcol} -eq 2 ] && {
-    printf "|\n" >> README.md
+    printf "|\n" >> ${MD}
     numcol=0
   }
 done < <(find -L Pictures -type d | sort)
 close_table ${numcol}
-echo "" >> README.md
+echo "" >> ${MD}
 [ -x Scripts/Pictures/mkreadme ] && Scripts/Pictures/mkreadme

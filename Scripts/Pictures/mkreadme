@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Output markdown filename
+MD="MEDIA.md"
+
 SCRIPT_PATH="$(
   cd "$(dirname "$0")"
   pwd -P
@@ -11,39 +14,39 @@ cd "${SCRIPT_PATH}"
 [ -d ../../Pictures ] || mkdir -p ../../Pictures
 cd ../../Pictures
 
-echo "# AI Generated Images" > README.md
-echo "" >> README.md
-echo "These image files were all generated using AI." >> README.md
-echo "" >> README.md
-echo "## [Slideshow of All Images](slides.html)" >> README.md
-echo "" >> README.md
+echo "# AI Generated Images" > ${MD}
+echo "" >> ${MD}
+echo "These image files were all generated using AI." >> ${MD}
+echo "" >> ${MD}
+echo "## [Slideshow of All Images](slides.html)" >> ${MD}
+echo "" >> ${MD}
 for avi in *
 do
   [ -d "${avi}" ] || continue
   [ "${avi}" == "*" ] && continue
   [ "${avi}" == "tmp" ] && continue
-  echo "## [${avi}](<${avi}/README.md>)" >> README.md
-  echo "" >> README.md
-  echo "- [${avi} Slideshow](<${avi}/slides.html>)" >> README.md
+  echo "## [${avi}](<${avi}/README.md>)" >> ${MD}
+  echo "" >> ${MD}
+  echo "- [${avi} Slideshow](<${avi}/slides.html>)" >> ${MD}
   find -L "${avi}" -type f \
     \( -name "*.png" -o -name "*.jpg" -o -name "*.gif" \) | while read i
   do
-    echo "- [$i](<${i}>)" >> README.md
+    echo "- [$i](<${i}>)" >> ${MD}
   done
-  echo "" >> README.md
+  echo "" >> ${MD}
   cd "${avi}"
-  echo "# AI Generated Images of ${avi}" > README.md
-  echo "" >> README.md
-  echo "These image files of ${avi} were all generated using AI." >> README.md
-  echo "" >> README.md
-  echo "- [${avi} Slideshow](slides.html)" >> README.md
-  echo "" >> README.md
+  echo "# AI Generated Images of ${avi}" > ${MD}
+  echo "" >> ${MD}
+  echo "These image files of ${avi} were all generated using AI." >> ${MD}
+  echo "" >> ${MD}
+  echo "- [${avi} Slideshow](slides.html)" >> ${MD}
+  echo "" >> ${MD}
   find -L . -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.gif" \) | while read j
   do
-    echo "## [$j](<${j}>)" >> README.md
-    echo "" >> README.md
-    echo "![$j](<${j}>)" >> README.md
-    echo "" >> README.md
+    echo "## [$j](<${j}>)" >> ${MD}
+    echo "" >> ${MD}
+    echo "![$j](<${j}>)" >> ${MD}
+    echo "" >> ${MD}
   done
   cd ..
 done

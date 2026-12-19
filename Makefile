@@ -25,14 +25,22 @@ help:
 	@echo "make ai      - Delete media files, copy AI media, generate markdown and html"
 	@echo "make real    - Delete media files, copy real media, generate markdown and html"
 	@echo "make marp    - Install Marp CLI"
+	@echo "make mv      - Move downloaded media from Downloads folder and into model/artist folders"
+	@echo "make sum     - Identify duplicate media files"
 	@echo "make release - Generate a Github release from the current repository main branch"
 	@echo "make help    - Display help on supported Makefile targets"
 
 marp:
 	Scripts/install-marp
 
+mv:
+	Scripts/mvem
+
 release:
 	Scripts/mkrelease
+
+sum:
+	Scripts/sumem
 
 sync:
 	Scripts/SyncMedia

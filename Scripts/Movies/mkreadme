@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Output markdown filename
+MD="MEDIA.md"
+
 SCRIPT_PATH="$(
   cd "$(dirname "$0")"
   pwd -P
@@ -11,54 +14,54 @@ cd "${SCRIPT_PATH}"
 [ -d ../../Movies ] || mkdir -p ../../Movies
 cd ../../Movies
 
-echo "# AI Generated Videos" > README.md
-echo "" >> README.md
-echo "These video files were all generated using AI." >> README.md
-echo "" >> README.md
-echo "## [Slideshow of All Videos](slides.html)" >> README.md
-echo "" >> README.md
+echo "# AI Generated Videos" > ${MD}
+echo "" >> ${MD}
+echo "These video files were all generated using AI." >> ${MD}
+echo "" >> ${MD}
+echo "## [Slideshow of All Videos](slides.html)" >> ${MD}
+echo "" >> ${MD}
 
 for avi in *
 do
   [ -d "${avi}" ] || continue
   [ "${avi}" == "*" ] && continue
   [ "${avi}" == "tmp" ] && continue
-  echo "## [${avi}](<${avi}/README.md>)" >> README.md
-  echo "" >> README.md
-  echo "- [${avi} Video Slideshow](<${avi}/slides.html>)" >> README.md
-  echo "" >> README.md
-  echo "| Thumbnail | Title |" >> README.md
-  echo "| :-------- | :---- |" >> README.md
+  echo "## [${avi}](<${avi}/README.md>)" >> ${MD}
+  echo "" >> ${MD}
+  echo "- [${avi} Video Slideshow](<${avi}/slides.html>)" >> ${MD}
+  echo "" >> ${MD}
+  echo "| Thumbnail | Title |" >> ${MD}
+  echo "| :-------- | :---- |" >> ${MD}
   find -L "${avi}" -type f \( -name "*.mp4" -o -name "*.m4v" \) | while read i
   do
     vdir=$(dirname "$i")
     vnam=$(basename "$i" | sed -e "s/.mp4$//" -e "s/.m4v$//")
     snam=$(echo "${vnam}" | sed -e "s/_/ /g")
     if [ -f "${vdir}"/Thumbs/"${vnam}".png ]; then
-      echo "| <img src=\"${vdir}/Thumbs/${vnam}.png\"> | [${snam}](<${i}>) |" >> README.md
+      echo "| <img src=\"${vdir}/Thumbs/${vnam}.png\"> | [${snam}](<${i}>) |" >> ${MD}
     else
-      echo "|  | [${snam}](<${i}>) |" >> README.md
+      echo "|  | [${snam}](<${i}>) |" >> ${MD}
     fi
   done
-  echo "" >> README.md
+  echo "" >> ${MD}
   cd "${avi}"
-  echo "# AI Generated Videos of ${avi}" > README.md
-  echo "" >> README.md
-  echo "These video files of ${avi} were all generated using AI." >> README.md
-  echo "" >> README.md
-  echo "| Thumbnail | Title |" >> README.md
-  echo "| :-------- | :---- |" >> README.md
+  echo "# AI Generated Videos of ${avi}" > ${MD}
+  echo "" >> ${MD}
+  echo "These video files of ${avi} were all generated using AI." >> ${MD}
+  echo "" >> ${MD}
+  echo "| Thumbnail | Title |" >> ${MD}
+  echo "| :-------- | :---- |" >> ${MD}
   find -L . -type f \( -name "*.mp4" -o -name "*.m4v" \) | while read j
   do
     vdir=$(dirname "$j")
     vnam=$(basename "$j" | sed -e "s/.mp4$//" -e "s/.m4v$//")
     snam=$(echo "${vnam}" | sed -e "s/_/ /g")
     if [ -f "${vdir}"/Thumbs/"${vnam}".png ]; then
-      echo "| <img src=\"${vdir}/Thumbs/${vnam}.png\"> | [${snam}](<${j}>) |" >> README.md
+      echo "| <img src=\"${vdir}/Thumbs/${vnam}.png\"> | [${snam}](<${j}>) |" >> ${MD}
     else
-      echo "|  | [${snam}](<${j}>) |" >> README.md
+      echo "|  | [${snam}](<${j}>) |" >> ${MD}
     fi
   done
-  echo "" >> README.md
+  echo "" >> ${MD}
   cd ..
 done

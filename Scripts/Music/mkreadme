@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Output markdown filename
+MD="MEDIA.md"
+
 SCRIPT_PATH="$(
   cd "$(dirname "$0")"
   pwd -P
@@ -11,34 +14,34 @@ cd "${SCRIPT_PATH}"
 [ -d ../../Music ] || mkdir -p ../../Music
 cd ../../Music
 
-echo "# AI Generated Music" > README.md
-echo "" >> README.md
-echo "These audio files were all generated using AI." >> README.md
+echo "# AI Generated Music" > ${MD}
+echo "" >> ${MD}
+echo "These audio files were all generated using AI." >> ${MD}
 
-echo "" >> README.md
+echo "" >> ${MD}
 for avi in *
 do
   [ -d "${avi}" ] || continue
   [ "${avi}" == "*" ] && continue
   [ "${avi}" == "tmp" ] && continue
-  echo "## [${avi}](<${avi}/README.md>)" >> README.md
-  echo "" >> README.md
+  echo "## [${avi}](<${avi}/README.md>)" >> ${MD}
+  echo "" >> ${MD}
   find -L "${avi}" -type f \
     \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | while read i
   do
-    echo "- [$i](<${i}>)" >> README.md
+    echo "- [$i](<${i}>)" >> ${MD}
   done
-  echo "" >> README.md
+  echo "" >> ${MD}
   cd "${avi}"
-  echo "# AI Generated Music by ${avi}" > README.md
-  echo "" >> README.md
-  echo "These audio files by ${avi} were all generated using AI." >> README.md
-  echo "" >> README.md
+  echo "# AI Generated Music by ${avi}" > ${MD}
+  echo "" >> ${MD}
+  echo "These audio files by ${avi} were all generated using AI." >> ${MD}
+  echo "" >> ${MD}
   find -L . -type f \
     \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | while read j
   do
-    echo "- [$j](<${j}>)" >> README.md
+    echo "- [$j](<${j}>)" >> ${MD}
   done
-  echo "" >> README.md
+  echo "" >> ${MD}
   cd ..
 done
