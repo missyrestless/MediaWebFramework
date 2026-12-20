@@ -1,7 +1,7 @@
 # Ignore media folders
-Videos/
-Music/
-Pictures/
+Videos
+Music
+Pictures
 MEDIA.md
 Scripts/SyncMedia
 

@@ -28,7 +28,7 @@ else
 fi
 
 getlen() {
-  secs=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 $1)
+  secs=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$1")
   # Round to the nearest integer millisecond
   ms=$(awk "BEGIN {printf \"%.0f\", ${secs} * 1000}")
   echo "$ms"
