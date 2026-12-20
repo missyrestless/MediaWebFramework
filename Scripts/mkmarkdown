@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# mkreadmes - generate readmes from media files
+# mkmarkdown - generate readmes from media files
 
 # Output markdown filename
 MD="MEDIA.md"
@@ -77,7 +77,7 @@ for i in Music/*; do
   }
 done
 close_table ${numcol}
-[ -x Scripts/Music/mkreadme ] && Scripts/Music/mkreadme
+[ -x Scripts/Music/mkmarkdown ] && Scripts/Music/mkmarkdown
 
 # Table of Video models
 echo "" >> ${MD}
@@ -90,7 +90,6 @@ else
   echo "" >> ${MD}
   echo "- [All Videos](Videos/MEDIA.md)" >> ${MD}
 fi
-echo "- [Slideshow of All Videos](Videos/slides.html)" >> ${MD}
 echo "" >> ${MD}
 echo "| Avatar Videos | Video Slideshow | Avatar Videos | Video Slideshow |" >> ${MD}
 echo "| ------------- | --------------- | ------------- | --------------- |" >> ${MD}
@@ -113,7 +112,7 @@ while IFS= read -r i; do
 done < <(find -L Videos -type d | sort)
 close_table ${numcol}
 echo "" >> ${MD}
-[ -x Scripts/Videos/mkreadme ] && Scripts/Videos/mkreadme
+[ -x Scripts/Videos/mkmarkdown ] && Scripts/Videos/mkmarkdown
 
 # Table of Image models
 echo "" >> ${MD}
@@ -126,7 +125,6 @@ else
   echo "" >> ${MD}
   echo "- [All Images](Pictures/MEDIA.md)" >> ${MD}
 fi
-echo "- [Slideshow of All Images](Pictures/slides.html)" >> ${MD}
 echo "" >> ${MD}
 echo "| Avatar Images | Avatar Slideshow | Avatar Images | Avatar Slideshow |" >> ${MD}
 echo "| ------------- | ---------------- | ------------- | ---------------- |" >> ${MD}
@@ -144,4 +142,4 @@ while IFS= read -r i; do
 done < <(find -L Pictures -type d | sort)
 close_table ${numcol}
 echo "" >> ${MD}
-[ -x Scripts/Pictures/mkreadme ] && Scripts/Pictures/mkreadme
+[ -x Scripts/Pictures/mkmarkdown ] && Scripts/Pictures/mkmarkdown

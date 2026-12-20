@@ -34,6 +34,9 @@ getlen() {
   echo "$ms"
 }
 
+verbose=
+[ "$1" == "-v" ] && verbose=1
+
 cp ${SCRIPT_PATH}/../../Snippets/Videos/pre.md slides.md
 cat ${SCRIPT_PATH}/../../Snippets/Videos/style.js >> slides.md
 
@@ -45,6 +48,7 @@ while IFS= read -r j; do
   first=
   echo "" >> slides.md
   if [ "${have_probe}" ]; then
+    [ "${verbose}" ] && echo "Probing $j"
     duration=$(getlen "$j")
     [ ${duration} -lt ${deflen} ] && duration=${deflen}
   else
@@ -78,6 +82,7 @@ do
     first=
     echo "" >> slides.md
     if [ "${have_probe}" ]; then
+      [ "${verbose}" ] && echo "Probing $j"
       duration=$(getlen "$j")
       [ ${duration} -lt ${deflen} ] && duration=${deflen}
     else

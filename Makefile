@@ -2,7 +2,7 @@ all: clean
 	Scripts/Videos/updthumbs
 	Scripts/Videos/mkslides
 	Scripts/Pictures/mkslides
-	Scripts/mkreadmes
+	Scripts/mkmarkdown
 
 ai:
 	Scripts/SetupAI

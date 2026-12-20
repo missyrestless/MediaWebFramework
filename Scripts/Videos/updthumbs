@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# mkthumbs - generate thumbnails of included video media
+# updthumbs - generate thumbnails of included video media if none exist
 
 SCRIPT_PATH="$(
   cd "$(dirname "$0")"
@@ -31,10 +31,14 @@ do
     vdir=$(dirname "${vid}")
     vnam=$(basename "${vid}" | sed -e "s/.mp4$//" -e "s/.m4v$//")
     [ -f "${vdir}/Thumbs/${vnam}".png ] || {
-      echo "Generating thumbnail Videos/${avi}/Thumbs/${vnam}.png"
-      ffmpeg -i "${vid}" -vf "thumbnail" -frames:v 1 /tmp/tmp$$.png >/dev/null 2>&1
-      ffmpeg -i /tmp/tmp$$.png -vf "scale=120:-1" "${vdir}/Thumbs/${vnam}".png >/dev/null 2>&1
-      rm -f /tmp/tmp$$.png
+      if [ "$1" == "-r" ]; then
+        echo "No thumbnail Videos/${avi}/${vid}"
+      else
+        echo "Generating thumbnail Videos/${avi}/Thumbs/${vnam}.png"
+        ffmpeg -i "${vid}" -vf "thumbnail" -frames:v 1 /tmp/tmp$$.png >/dev/null 2>&1
+        ffmpeg -i /tmp/tmp$$.png -vf "scale=120:-1" "${vdir}/Thumbs/${vnam}".png >/dev/null 2>&1
+        rm -f /tmp/tmp$$.png
+      fi
     }
   done < <(find -L . -type f \( -name "*.mp4" -o -name "*.m4v" \))
  
