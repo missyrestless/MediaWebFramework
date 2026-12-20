@@ -2,16 +2,7 @@
 #
 # revconcat - double the length of each by concatenating a reversed video with forward audio
 #             then concatenate with dissolve the two doubled & reversed videos
-
-VID_0="Katrine_Fucking_0.mp4"
-RID_0="Katrine_Fucking_0R.mp4"
-VID_00="Katrine_Fucking_00.mp4"
-
-VID_1="Katrine_Fucking_1.mp4"
-RID_1="Katrine_Fucking_1R.mp4"
-VID_11="Katrine_Fucking_11.mp4"
-
-VID_OUT="Katrine_Fucking_Double_Reverse.mp4"
+#
 
 SCRIPT_PATH="$(
   cd "$(dirname "$0")"
@@ -20,21 +11,80 @@ SCRIPT_PATH="$(
 have_real=$(type -p realpath)
 [ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
 
-cd "${SCRIPT_PATH}"
-[ -d ../../Movies/Katrine ] || {
-  echo "ERROR: cannot locate Movies/Katrine folder"
+usage() {
+  printf "\nUsage: revconcat [-a folder_1/video_1] [-b folder_2/video_2]"
+  printf "\nor"
+  printf "\nUsage: revconcat [-a video_1] [-b video_2] [-d folder]"
+  printf "\nWhere:"
+  printf "\n\t-a video_1 specifies the first video to reverse and double"
+  printf "\n\t-b video_2 specifies the second video to reverse and double"
+  printf "\n\t-d folder specifies the subfolder in Movies where the videos can be found\n"
   exit 1
 }
 
-cd ../../Movies/Katrine
+MOV_DIR=
+VID_0=
+VID_1=
+while getopts ":a:b:d:hu" flag; do
+  case $flag in
+    a)
+      VID_0="$OPTARG"
+      ;;
+    b)
+      VID_1="$OPTARG"
+      ;;
+    d)
+      MOV_DIR="$OPTARG"
+      ;;
+    h|u)
+      usage
+      ;;
+    \?)
+      echo "Invalid option: $flag"
+      usage
+      ;;
+  esac
+done
+shift $(( OPTIND - 1 ))
+
+[ "${MOV_DIR}" ] || {
+  if [ "${VID_0}" ]; then
+    MOV_DIR=$(dirname "${VID_0}")
+    VID_0=$(basename "${VID_0}")
+  else
+    MOV_DIR="Katrine"
+  fi
+}
+
+[ "${VID_0}" ] || VID_0="Katrine_Fucking_0.mp4"
+[ "${VID_1}" ] || VID_1="Katrine_Fucking_1.mp4"
+RID_0="${VID_0}R.mp4"
+VID_00="${VID_0}0.mp4"
+RID_1="${VID_1}R.mp4"
+VID_11="${VID_1}1.mp4"
+VID_OUT="${VID_0}_Double_Reverse.mp4"
+
+cd "${SCRIPT_PATH}"
+[ -d ../../Movies/${MOV_DIR} ] || {
+  echo "ERROR: cannot locate Movies/${MOV_DIR} folder"
+  exit 1
+}
+
+cd ../../Movies/${MOV_DIR}
 
 [ -f "${VID_0}" ] || {
-  echo "ERROR: cannot locate ${VID_0}"
-  exit 1
+  VID_0="${MOV_DIR}/${VID_0}"
+  [ -f "${VID_0}" ] || {
+    echo "ERROR: cannot locate ${VID_0}"
+    exit 1
+  }
 }
 [ -f "${VID_1}" ] || {
-  echo "ERROR: cannot locate ${VID_1}"
-  exit 1
+  VID_1="${MOV_DIR}/${VID_1}"
+  [ -f "${VID_1}" ] || {
+    echo "ERROR: cannot locate ${VID_1}"
+    exit 1
+  }
 }
 
 # Double the length of each by concatenating a reversed video with forward audio
@@ -53,22 +103,3 @@ ffmpeg -i ${VID_00} -i ${VID_11} \
 
 # Clean up intermediary files
 rm -f ${RID_0} ${VID_00} ${RID_1} ${VID_11}
-
-# ----------------------------------
-# Previous version without reversing
-#
-# VID_0="Katrine_Fucking_0"
-# VID_00="Katrine_Fucking_00"
-# VID_1="Katrine_Fucking_1"
-# VID_11="Katrine_Fucking_11"
-# 
-# Double the length of each
-# ffmpeg -f concat -safe 0 -i <(printf "file '$PWD/%s'\n" ${VID_0}.mp4 ${VID_0}.mp4) -c copy ${VID_00}.mp4
-# ffmpeg -f concat -safe 0 -i <(printf "file '$PWD/%s'\n" ${VID_1}.mp4 ${VID_1}.mp4) -c copy ${VID_11}.mp4
-# 
-# Concatentate and fade transition the doubled videos
-# D=1.5
-# OFF=$(bc <<< "$(ffprobe -v error -show_entries format=duration -of csv=p=0 ${VID_00}.mp4) - $D")
-# ffmpeg -i ${VID_00}.mp4 -i ${VID_11}.mp4 \
-#   -filter_complex "[0:v][1:v]xfade=transition=dissolve:duration=$D:offset=$OFF,format=yuv420p[v];[0:a][1:a]acrossfade=d=$D[a]" \
-#   -map "[v]" -map "[a]" Katrine_Fucking_Doubled_Merged.mp4
