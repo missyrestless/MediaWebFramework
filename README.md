@@ -102,7 +102,7 @@ output from the Media Web Framework can be accessed at [MEDIA.md](MEDIA.md).
 
 Content in the subfolders can be accessed at:
 
-- [Images in Pictures/README.md](Pictures/README.md)
-- [Videos in Movies/README.md](Movies/README.md)
-- [Music in Music/README.md](Music/README.md)
+- [Images in Pictures/MEDIA.md](Pictures/MEDIA.md)
+- [Videos in Movies/MEDIA.md](Movies/MEDIA.md)
+- [Music in Music/MEDIA.md](Music/MEDIA.md)
 

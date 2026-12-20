@@ -14,9 +14,14 @@ cd "${SCRIPT_PATH}"
 [ -d ../../Pictures ] || mkdir -p ../../Pictures
 cd ../../Pictures
 
-echo "# AI Generated Images" > ${MD}
-echo "" >> ${MD}
-echo "These image files were all generated using AI." >> ${MD}
+if [ -f Sable/Sable_Port_Ready_Good.jpg ]; then
+  echo "# AI Generated Images" > ${MD}
+  echo "" >> ${MD}
+  echo "These image files were all generated using AI." >> ${MD}
+else
+  echo "# Images" > ${MD}
+fi
+
 echo "" >> ${MD}
 echo "## [Slideshow of All Images](slides.html)" >> ${MD}
 echo "" >> ${MD}
@@ -25,7 +30,7 @@ do
   [ -d "${avi}" ] || continue
   [ "${avi}" == "*" ] && continue
   [ "${avi}" == "tmp" ] && continue
-  echo "## [${avi}](<${avi}/README.md>)" >> ${MD}
+  echo "## [${avi}](<${avi}/MEDIA.md>)" >> ${MD}
   echo "" >> ${MD}
   echo "- [${avi} Slideshow](<${avi}/slides.html>)" >> ${MD}
   find -L "${avi}" -type f \
@@ -35,9 +40,13 @@ do
   done
   echo "" >> ${MD}
   cd "${avi}"
-  echo "# AI Generated Images of ${avi}" > ${MD}
-  echo "" >> ${MD}
-  echo "These image files of ${avi} were all generated using AI." >> ${MD}
+  if [ -f ../Sable/Sable_Port_Ready_Good.jpg ]; then
+    echo "# AI Generated Images of ${avi}" > ${MD}
+    echo "" >> ${MD}
+    echo "These image files of ${avi} were all generated using AI." >> ${MD}
+  else
+    echo "# Images of ${avi}" > ${MD}
+  fi
   echo "" >> ${MD}
   echo "- [${avi} Slideshow](slides.html)" >> ${MD}
   echo "" >> ${MD}

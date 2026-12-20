@@ -39,33 +39,57 @@ close_table() {
 
 echo "# Media Web" > ${MD}
 
-# Table of AI Music artists
-echo "## [AI Generated Music](Music/README.md)" >> ${MD}
-echo "" >> ${MD}
-echo "- [All AI Generated Music](Music/README.md)" >> ${MD}
+# Table of Music artists
+if [ -f Music/Nara/I_Will_Be_the_Stillness.mp3 ]; then
+  echo "## [AI Generated Music](Music/MEDIA.md)" >> ${MD}
+  echo "" >> ${MD}
+  echo "- [All AI Generated Music](Music/MEDIA.md)" >> ${MD}
+else
+  echo "## [Music](Music/MEDIA.md)" >> ${MD}
+  echo "" >> ${MD}
+  echo "- [All Music](Music/MEDIA.md)" >> ${MD}
+fi
 echo "" >> ${MD}
 echo "| Artist Folder | Artist Folder | Artist Folder |" >> ${MD}
 echo "| ------------- | ------------- | ------------- |" >> ${MD}
 numcol=0
-while IFS= read -r i; do
+#while IFS= read -r i; do
+#  [ "$i" == "Music/tmp" ] && continue
+#  [ "$i" == "Music" ] && continue
+#  avi=$(basename "$i")
+#  printf "| [${avi} Songs](<$i/MEDIA.md>) " >> ${MD}
+#  ((numcol++))
+#  [ ${numcol} -eq 3 ] && {
+#    printf "|\n" >> ${MD}
+#    numcol=0
+#  }
+#done < <(find -L Music -type d | sort)
+for i in Music/*; do
   [ "$i" == "Music/tmp" ] && continue
-  [ "$i" == "Music" ] && continue
+  [ "$i" == "Music/*" ] && continue
+  [ -d "$i" ] || continue
   avi=$(basename "$i")
-  printf "| [${avi} Songs](<$i/README.md>) " >> ${MD}
+  printf "| [${avi} Songs](<$i/MEDIA.md>) " >> ${MD}
   ((numcol++))
   [ ${numcol} -eq 3 ] && {
     printf "|\n" >> ${MD}
     numcol=0
   }
-done < <(find -L Music -type d | sort)
+done
 close_table ${numcol}
 [ -x Scripts/Music/mkreadme ] && Scripts/Music/mkreadme
 
-# Table of AI Video models
+# Table of Video models
 echo "" >> ${MD}
-echo "## [AI Generated Video](Movies/README.md)" >> ${MD}
-echo "" >> ${MD}
-echo "- [All AI Generated Videos](Movies/README.md)" >> ${MD}
+if [ -f Movies/Maya/Maya_Thunder_Top_Good.mp4 ]; then
+  echo "## [AI Generated Video](Movies/MEDIA.md)" >> ${MD}
+  echo "" >> ${MD}
+  echo "- [All AI Generated Videos](Movies/MEDIA.md)" >> ${MD}
+else
+  echo "## [Video](Movies/MEDIA.md)" >> ${MD}
+  echo "" >> ${MD}
+  echo "- [All Videos](Movies/MEDIA.md)" >> ${MD}
+fi
 echo "- [Slideshow of All Videos](Movies/slides.html)" >> ${MD}
 echo "" >> ${MD}
 echo "| Avatar Videos | Video Slideshow | Avatar Videos | Video Slideshow |" >> ${MD}
@@ -77,9 +101,9 @@ while IFS= read -r i; do
   avi=$(basename "$i")
   [ "${avi}" == "Thumbs" ] && continue
   if [ "${avi}" == "Slideshows" ]; then
-    printf "| [Slideshow Videos](<$i/README.md>) |  " >> ${MD}
+    printf "| [Slideshow Videos](<$i/MEDIA.md>) |  " >> ${MD}
   else
-    printf "| [${avi} Videos](<$i/README.md>) | [${avi} Video Slideshow](<$i/slides.html>) " >> ${MD}
+    printf "| [${avi} Videos](<$i/MEDIA.md>) | [${avi} Video Slideshow](<$i/slides.html>) " >> ${MD}
   fi
   ((numcol++))
   [ ${numcol} -eq 2 ] && {
@@ -91,11 +115,17 @@ close_table ${numcol}
 echo "" >> ${MD}
 [ -x Scripts/Movies/mkreadme ] && Scripts/Movies/mkreadme
 
-# Table of AI Image models
+# Table of Image models
 echo "" >> ${MD}
-echo "## [AI Generated Images](Pictures/README.md)" >> ${MD}
-echo "" >> ${MD}
-echo "- [All AI Generated Images](Pictures/README.md)" >> ${MD}
+if [ -f Pictures/Sable/Sable_Port_Ready_Good.jpg  ]; then
+  echo "## [AI Generated Images](Pictures/MEDIA.md)" >> ${MD}
+  echo "" >> ${MD}
+  echo "- [All AI Generated Images](Pictures/MEDIA.md)" >> ${MD}
+else
+  echo "## [Images](Pictures/MEDIA.md)" >> ${MD}
+  echo "" >> ${MD}
+  echo "- [All Images](Pictures/MEDIA.md)" >> ${MD}
+fi
 echo "- [Slideshow of All Images](Pictures/slides.html)" >> ${MD}
 echo "" >> ${MD}
 echo "| Avatar Images | Avatar Slideshow | Avatar Images | Avatar Slideshow |" >> ${MD}
@@ -105,7 +135,7 @@ while IFS= read -r i; do
   [ "$i" == "Pictures/tmp" ] && continue
   [ "$i" == "Pictures" ] && continue
   avi=$(basename "$i")
-  printf "| [${avi} Images](<$i/README.md>) | [${avi} Slideshow](<$i/slides.html>) " >> ${MD}
+  printf "| [${avi} Images](<$i/MEDIA.md>) | [${avi} Slideshow](<$i/slides.html>) " >> ${MD}
   ((numcol++))
   [ ${numcol} -eq 2 ] && {
     printf "|\n" >> ${MD}

@@ -14,9 +14,13 @@ cd "${SCRIPT_PATH}"
 [ -d ../../Music ] || mkdir -p ../../Music
 cd ../../Music
 
-echo "# AI Generated Music" > ${MD}
-echo "" >> ${MD}
-echo "These audio files were all generated using AI." >> ${MD}
+if [ -f Nara/I_Will_Be_the_Stillness.mp3 ]; then
+  echo "# AI Generated Music" > ${MD}
+  echo "" >> ${MD}
+  echo "These audio files were all generated using AI." >> ${MD}
+else
+  echo "# Music" > ${MD}
+fi
 
 echo "" >> ${MD}
 for avi in *
@@ -24,7 +28,7 @@ do
   [ -d "${avi}" ] || continue
   [ "${avi}" == "*" ] && continue
   [ "${avi}" == "tmp" ] && continue
-  echo "## [${avi}](<${avi}/README.md>)" >> ${MD}
+  echo "## [${avi}](<${avi}/MEDIA.md>)" >> ${MD}
   echo "" >> ${MD}
   find -L "${avi}" -type f \
     \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | while read i
@@ -33,9 +37,13 @@ do
   done
   echo "" >> ${MD}
   cd "${avi}"
-  echo "# AI Generated Music by ${avi}" > ${MD}
-  echo "" >> ${MD}
-  echo "These audio files by ${avi} were all generated using AI." >> ${MD}
+  if [ -f ../Nara/I_Will_Be_the_Stillness.mp3 ]; then
+    echo "# AI Generated Music by ${avi}" > ${MD}
+    echo "" >> ${MD}
+    echo "These audio files by ${avi} were all generated using AI." >> ${MD}
+  else
+    echo "# Music by ${avi}" > ${MD}
+  fi
   echo "" >> ${MD}
   find -L . -type f \
     \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | while read j

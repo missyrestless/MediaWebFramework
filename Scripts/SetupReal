@@ -3,7 +3,7 @@
 # SetupReal - remove any existing media files and extract the archive of real world
 #             media files. generate thumbnails and then generate markdown and html
 #
-ARCHIVE="/Volumes/PRO-G40/MediaWebFramework/Real.zip"
+ARCHIVE="/Volumes/PRO-G40/media/Real.zip"
 
 SCRIPT_PATH="$(
   cd "$(dirname "$0")"

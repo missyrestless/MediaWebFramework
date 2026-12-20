@@ -14,9 +14,13 @@ cd "${SCRIPT_PATH}"
 [ -d ../../Movies ] || mkdir -p ../../Movies
 cd ../../Movies
 
-echo "# AI Generated Videos" > ${MD}
-echo "" >> ${MD}
-echo "These video files were all generated using AI." >> ${MD}
+if [ -f Maya/Maya_Thunder_Top_Good.mp4 ]; then
+  echo "# AI Generated Videos" > ${MD}
+  echo "" >> ${MD}
+  echo "These video files were all generated using AI." >> ${MD}
+else
+  echo "# Videos" > ${MD}
+fi
 echo "" >> ${MD}
 echo "## [Slideshow of All Videos](slides.html)" >> ${MD}
 echo "" >> ${MD}
@@ -26,7 +30,7 @@ do
   [ -d "${avi}" ] || continue
   [ "${avi}" == "*" ] && continue
   [ "${avi}" == "tmp" ] && continue
-  echo "## [${avi}](<${avi}/README.md>)" >> ${MD}
+  echo "## [${avi}](<${avi}/MEDIA.md>)" >> ${MD}
   echo "" >> ${MD}
   echo "- [${avi} Video Slideshow](<${avi}/slides.html>)" >> ${MD}
   echo "" >> ${MD}
@@ -45,9 +49,13 @@ do
   done
   echo "" >> ${MD}
   cd "${avi}"
-  echo "# AI Generated Videos of ${avi}" > ${MD}
-  echo "" >> ${MD}
-  echo "These video files of ${avi} were all generated using AI." >> ${MD}
+  if [ -f ../Maya/Maya_Thunder_Top_Good.mp4 ]; then
+    echo "# AI Generated Videos of ${avi}" > ${MD}
+    echo "" >> ${MD}
+    echo "These video files of ${avi} were all generated using AI." >> ${MD}
+  else
+    echo "# Videos of ${avi}" > ${MD}
+  fi
   echo "" >> ${MD}
   echo "| Thumbnail | Title |" >> ${MD}
   echo "| :-------- | :---- |" >> ${MD}

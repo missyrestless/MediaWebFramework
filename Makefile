@@ -10,25 +10,14 @@ ai:
 real:
 	Scripts/SetupReal
 
-archive:
+archive zip:
 	Scripts/mkarchive
 
 clean:
 	rm -f .DS_Store */.DS_Store */*/.DS_Store
 
-help:
-	@echo ""
-	@echo "make         - Generate markdown and html from media files"
-	@echo "make archive - Create a zip archive of the media folders"
-	@echo "make sync    - Synchronize media folders with remote storage"
-	@echo "make thumbs  - Generate thumbnails for all videos"
-	@echo "make ai      - Delete media files, copy AI media, generate markdown and html"
-	@echo "make real    - Delete media files, copy real media, generate markdown and html"
-	@echo "make marp    - Install Marp CLI"
-	@echo "make mv      - Move downloaded media from Downloads folder and into model/artist folders"
-	@echo "make sum     - Identify duplicate media files"
-	@echo "make release - Generate a Github release from the current repository main branch"
-	@echo "make help    - Display help on supported Makefile targets"
+clobber: clean
+	rm -rf Music Movies Pictures
 
 marp:
 	Scripts/install-marp
@@ -48,4 +37,18 @@ sync:
 thumbs:
 	Scripts/Movies/mkthumbs
 
-.PHONY : all ai real marp archive clean release sync thumbs
+help:
+	@echo ""
+	@echo "make         - Generate markdown and html from media files"
+	@echo "make marp    - Install Marp CLI"
+	@echo "make sync    - Synchronize media folders with remote storage"
+	@echo "make thumbs  - Generate thumbnails for all videos"
+	@echo "make zip     - Create a zip archive of the media folders"
+	@echo "make ai      - Delete media files, copy AI media, generate markdown and html"
+	@echo "make real    - Delete media files, copy real media, generate markdown and html"
+	@echo "make mv      - Move downloaded media from Downloads folder and into model/artist folders"
+	@echo "make sum     - Identify duplicate media files"
+	@echo "make release - Generate a Github release from the current repository main branch"
+	@echo "make help    - Display help on supported Makefile targets"
+
+.PHONY : all ai real marp archive clean release sync thumbs zip
