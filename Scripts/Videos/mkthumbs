@@ -10,8 +10,8 @@ have_real=$(type -p realpath)
 [ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
 
 cd "${SCRIPT_PATH}"
-[ -d ../../Movies ] || mkdir -p ../../Movies
-cd ../../Movies
+[ -d ../../Videos ] || mkdir -p ../../Videos
+cd ../../Videos
 
 have_ffmp=$(type -p ffmpeg)
 [ "${have_ffmp}" ] || {
@@ -25,17 +25,16 @@ do
   [ "${avi}" == "*" ] && continue
   [ "${avi}" == "tmp" ] && continue
   cd "${avi}"
-  [ -d Thumbs ] || mkdir Thumbs
+  rm -rf Thumbs
+  mkdir Thumbs
 
   while IFS= read -r vid; do
     vdir=$(dirname "${vid}")
     vnam=$(basename "${vid}" | sed -e "s/.mp4$//" -e "s/.m4v$//")
-    [ -f "${vdir}/Thumbs/${vnam}".png ] || {
-      echo "Generating thumbnail Movies/${avi}/Thumbs/${vnam}.png"
-      ffmpeg -i "${vid}" -vf "thumbnail" -frames:v 1 /tmp/tmp$$.png >/dev/null 2>&1
-      ffmpeg -i /tmp/tmp$$.png -vf "scale=120:-1" "${vdir}/Thumbs/${vnam}".png >/dev/null 2>&1
-      rm -f /tmp/tmp$$.png
-    }
+    echo "Generating thumbnail Videos/${avi}/Thumbs/${vnam}.png"
+    ffmpeg -i "${vid}" -vf "thumbnail" -frames:v 1 /tmp/tmp$$.png >/dev/null 2>&1
+    ffmpeg -i /tmp/tmp$$.png -vf "scale=120:-1" "${vdir}/Thumbs/${vnam}".png >/dev/null 2>&1
+    rm -f /tmp/tmp$$.png
   done < <(find -L . -type f \( -name "*.mp4" -o -name "*.m4v" \))
  
   cd ..

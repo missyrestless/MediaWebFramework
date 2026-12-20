@@ -18,7 +18,7 @@ usage() {
   printf "\nWhere:"
   printf "\n\t-a video_1 specifies the first video to reverse and double"
   printf "\n\t-b video_2 specifies the second video to reverse and double"
-  printf "\n\t-d folder specifies the subfolder in Movies where the videos can be found\n"
+  printf "\n\t-d folder specifies the subfolder in Videos where the videos can be found\n"
   exit 1
 }
 
@@ -65,12 +65,12 @@ VID_11="${VID_1}1.mp4"
 VID_OUT="${VID_0}_Double_Reverse.mp4"
 
 cd "${SCRIPT_PATH}"
-[ -d ../../Movies/${MOV_DIR} ] || {
-  echo "ERROR: cannot locate Movies/${MOV_DIR} folder"
+[ -d ../../Videos/${MOV_DIR} ] || {
+  echo "ERROR: cannot locate Videos/${MOV_DIR} folder"
   exit 1
 }
 
-cd ../../Movies/${MOV_DIR}
+cd ../../Videos/${MOV_DIR}
 
 [ -f "${VID_0}" ] || {
   VID_0="${MOV_DIR}/${VID_0}"

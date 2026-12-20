@@ -1,14 +1,14 @@
 # Ignore media folders
-Movies/
+Videos/
 Music/
 Pictures/
 MEDIA.md
 Scripts/SyncMedia
 
-!Scripts/Movies/
+!Scripts/Videos/
 !Scripts/Music/
 !Scripts/Pictures/
-!Snippets/Movies/
+!Snippets/Videos/
 !Snippets/Music/
 !Snippets/Pictures/
 

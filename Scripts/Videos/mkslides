@@ -10,8 +10,8 @@ have_real=$(type -p realpath)
 [ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
 
 cd "${SCRIPT_PATH}"
-[ -d ../../Movies ] || mkdir -p ../../Movies
-cd ../../Movies
+[ -d ../../Videos ] || mkdir -p ../../Videos
+cd ../../Videos
 
 MARP=
 have_marp=$(type -p marp)
@@ -34,8 +34,8 @@ getlen() {
   echo "$ms"
 }
 
-cp ${SCRIPT_PATH}/../../Snippets/Movies/pre.md slides.md
-cat ${SCRIPT_PATH}/../../Snippets/Movies/style.js >> slides.md
+cp ${SCRIPT_PATH}/../../Snippets/Videos/pre.md slides.md
+cat ${SCRIPT_PATH}/../../Snippets/Videos/style.js >> slides.md
 
 have_probe=$(type -p ffprobe)
 deflen=30000
@@ -70,8 +70,8 @@ do
   first=1
   cd "${avi}"
 
-  cp ${SCRIPT_PATH}/../../Snippets/Movies/pre.md slides.md
-  cat ${SCRIPT_PATH}/../../Snippets/Movies/style.js >> slides.md
+  cp ${SCRIPT_PATH}/../../Snippets/Videos/pre.md slides.md
+  cat ${SCRIPT_PATH}/../../Snippets/Videos/style.js >> slides.md
 
   while IFS= read -r j; do
     [ "${first}" ] || echo "---" >> slides.md

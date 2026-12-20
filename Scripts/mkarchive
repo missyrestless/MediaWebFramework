@@ -22,4 +22,4 @@ fi
 
 rm -f MediaArchive-${VERSION}.zip
 
-zip -r MediaArchive-${VERSION}.zip Music Movies Pictures
+zip -r MediaArchive-${VERSION}.zip Music Videos Pictures

@@ -1,6 +1,6 @@
 all: clean
-	Scripts/Movies/updthumbs
-	Scripts/Movies/mkslides
+	Scripts/Videos/updthumbs
+	Scripts/Videos/mkslides
 	Scripts/Pictures/mkslides
 	Scripts/mkreadmes
 
@@ -17,7 +17,8 @@ clean:
 	rm -f .DS_Store */.DS_Store */*/.DS_Store
 
 clobber: clean
-	rm -rf Music Movies Pictures
+	rm -rf Music Videos Pictures
+	rm -f MEDIA.md
 
 marp:
 	Scripts/install-marp
@@ -35,7 +36,7 @@ sync:
 	Scripts/SyncMedia
 
 thumbs:
-	Scripts/Movies/mkthumbs
+	Scripts/Videos/mkthumbs
 
 help:
 	@echo ""

@@ -25,8 +25,8 @@ make
 
 Once the framework has been installed, add media files, install Marp, and generate markdown/slideshows.
 
-- Add audio, video, and images to subfolders in the `Music`, `Movies`, and `Pictures` folders. For example:
-  - Add video/mp4 media to `Movies/Model_Name_1/` and `Movies/Model_Name_2/` 
+- Add audio, video, and images to subfolders in the `Music`, `Videos`, and `Pictures` folders. For example:
+  - Add video/mp4 media to `Videos/Model_Name_1/` and `Videos/Model_Name_2/` 
   - Add audio/mp4 and audio/mp3 media to `Music/Artist_Name_1/` and `Music/Artist_Name_2/` 
   - Add image/jpg media to `Pictures/Model_Name_1/` and `Pictures/Model_Name_2/` 
 - Install [Marp CLI](https://marp.app/)
@@ -93,7 +93,7 @@ the currently visible slide are paused. The script details are in [Enhancements.
 
 After following the setup procedure described above and running `make`,
 HTML documents and slideshows will be generated using the media files
-located in the `Music`, `Movies`, and `Pictures` folders. The resulting
+located in the `Music`, `Videos`, and `Pictures` folders. The resulting
 file and folder structure will be suitable for local access via `file:///`
 URLs or ready for upload to a website.
 
@@ -103,6 +103,6 @@ output from the Media Web Framework can be accessed at [MEDIA.md](MEDIA.md).
 Content in the subfolders can be accessed at:
 
 - [Images in Pictures/MEDIA.md](Pictures/MEDIA.md)
-- [Videos in Movies/MEDIA.md](Movies/MEDIA.md)
+- [Videos in Videos/MEDIA.md](Videos/MEDIA.md)
 - [Music in Music/MEDIA.md](Music/MEDIA.md)
 

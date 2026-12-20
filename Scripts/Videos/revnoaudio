@@ -16,12 +16,12 @@ have_real=$(type -p realpath)
 [ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
 
 cd "${SCRIPT_PATH}"
-[ -d ../../Movies/Sakura ] || {
-  echo "ERROR: cannot locate Movies/Sakura folder"
+[ -d ../../Videos/Sakura ] || {
+  echo "ERROR: cannot locate Videos/Sakura folder"
   exit 1
 }
 
-cd ../../Movies/Sakura
+cd ../../Videos/Sakura
 
 [ -f "${VID_0}" ] || {
   echo "ERROR: cannot locate ${VID_0}"

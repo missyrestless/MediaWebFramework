@@ -22,7 +22,7 @@ LIN_DEST="/path/to/Linux/Directory"
 #
 ## END Site Customization
 
-MOVS="Movies"
+MOVS="Videos"
 MUSE="Music"
 PICS="Pictures"
 
@@ -81,7 +81,7 @@ usage() {
   printf "\nWhere:"
   printf "\n\t-n indicates dry-run, tell me what you would do without doing anything"
   printf "\n\t-l indicates local sync only"
-  printf "\n\t-p indicates pull rather than push sync (modifies MediaWebFramework/[Movies Music Pictures]"
+  printf "\n\t-p indicates pull rather than push sync (modifies MediaWebFramework/[Videos Music Pictures]"
   printf "\n\t-r indicates remote sync only"
   printf "\n\t-h indicates display this usage message and exit\n"
   exit 1

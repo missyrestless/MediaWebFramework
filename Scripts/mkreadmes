@@ -81,23 +81,23 @@ close_table ${numcol}
 
 # Table of Video models
 echo "" >> ${MD}
-if [ -f Movies/Maya/Maya_Thunder_Top_Good.mp4 ]; then
-  echo "## [AI Generated Video](Movies/MEDIA.md)" >> ${MD}
+if [ -f Videos/Maya/Maya_Thunder_Top_Good.mp4 ]; then
+  echo "## [AI Generated Video](Videos/MEDIA.md)" >> ${MD}
   echo "" >> ${MD}
-  echo "- [All AI Generated Videos](Movies/MEDIA.md)" >> ${MD}
+  echo "- [All AI Generated Videos](Videos/MEDIA.md)" >> ${MD}
 else
-  echo "## [Video](Movies/MEDIA.md)" >> ${MD}
+  echo "## [Video](Videos/MEDIA.md)" >> ${MD}
   echo "" >> ${MD}
-  echo "- [All Videos](Movies/MEDIA.md)" >> ${MD}
+  echo "- [All Videos](Videos/MEDIA.md)" >> ${MD}
 fi
-echo "- [Slideshow of All Videos](Movies/slides.html)" >> ${MD}
+echo "- [Slideshow of All Videos](Videos/slides.html)" >> ${MD}
 echo "" >> ${MD}
 echo "| Avatar Videos | Video Slideshow | Avatar Videos | Video Slideshow |" >> ${MD}
 echo "| ------------- | --------------- | ------------- | --------------- |" >> ${MD}
 numcol=0
 while IFS= read -r i; do
-  [ "$i" == "Movies/tmp" ] && continue
-  [ "$i" == "Movies" ] && continue
+  [ "$i" == "Videos/tmp" ] && continue
+  [ "$i" == "Videos" ] && continue
   avi=$(basename "$i")
   [ "${avi}" == "Thumbs" ] && continue
   if [ "${avi}" == "Slideshows" ]; then
@@ -110,10 +110,10 @@ while IFS= read -r i; do
     printf "|\n" >> ${MD}
     numcol=0
   }
-done < <(find -L Movies -type d | sort)
+done < <(find -L Videos -type d | sort)
 close_table ${numcol}
 echo "" >> ${MD}
-[ -x Scripts/Movies/mkreadme ] && Scripts/Movies/mkreadme
+[ -x Scripts/Videos/mkreadme ] && Scripts/Videos/mkreadme
 
 # Table of Image models
 echo "" >> ${MD}
