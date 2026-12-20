@@ -3,7 +3,9 @@
 # SetupAI - remove any existing media files and extract the archive of AI generated
 #           media files. generate thumbnails and then generate markdown and html
 #
-ARCHIVE="/Volumes/PRO-G40/media/AI.zip"
+ARC_DIR_PRO="/Volumes/PRO-G40/media"
+ARC_DIR="/Volumes/WD_My_Passport_4TB/media"
+ARCHIVE="${ARC_DIR}/AI.zip"
 
 SCRIPT_PATH="$(
   cd "$(dirname "$0")"
@@ -16,8 +18,12 @@ cd "${SCRIPT_PATH}"
 cd ..
 
 [ -f "${ARCHIVE}" ] || {
-  echo "ERROR: Cannot locate ${ARCHIVE}"
-  exit 1
+  if [ -f "${ARC_DIR_PRO}/AI.zip" ]; then
+    ARCHIVE="${ARC_DIR_PRO}/AI.zip"
+  else
+    echo "ERROR: Cannot locate ${ARCHIVE}"
+    exit 1
+  fi
 }
 
 rm -rf Music Movies Pictures

@@ -3,7 +3,9 @@
 # SetupReal - remove any existing media files and extract the archive of real world
 #             media files. generate thumbnails and then generate markdown and html
 #
-ARCHIVE="/Volumes/PRO-G40/media/Real.zip"
+ARC_DIR="/Volumes/WD_My_Passport_4TB/media"
+ARC_DIR_PRO="/Volumes/PRO-G40/media"
+ARCHIVE="${ARC_DIR}/Real.zip"
 
 SCRIPT_PATH="$(
   cd "$(dirname "$0")"
@@ -16,8 +18,12 @@ cd "${SCRIPT_PATH}"
 cd ..
 
 [ -f "${ARCHIVE}" ] || {
-  echo "ERROR: Cannot locate ${ARCHIVE}"
-  exit 1
+  if [ -f "${ARC_DIR_PRO}/Real.zip" ]; then
+    ARCHIVE="${ARC_DIR_PRO}/Real.zip"
+  else
+    echo "ERROR: Cannot locate ${ARCHIVE}"
+    exit 1
+  fi
 }
 
 rm -rf Music Movies Pictures
