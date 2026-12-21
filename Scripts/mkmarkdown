@@ -19,10 +19,10 @@ cd ..
 close_table() {
   case $1 in
     1)
-      printf "| | |\n" >> ${MD}
+      printf "| | |\n" >> $2
       ;;
     2)
-      printf "| |\n" >> ${MD}
+      printf "| |\n" >> $2
       ;;
   esac
 }
@@ -40,18 +40,25 @@ close_table() {
 
 echo "# Media Web" > ${MD}
 echo "" >> ${MD}
+echo "| Table | List |" >> ${MD}
+echo "| ----- | ---- |" >> ${MD}
+for ctg in Music Pictures Videos
+do
+  printf "| [AI ${ctg} Table](AI/${ctg}/${MD}) " >> ${MD}
+  printf "| [AI ${ctg} List](AI/${ctg}/${LI}) |\n" >> ${MD}
+done
 
 for ctg in Audiobooks Music
 do
-  echo "- [${ctg} Table](${ctg}/${MD})" >> ${MD}
-  echo "- [${ctg} List](${ctg}/${LI})" >> ${MD}
+  printf "| [${ctg} Table](${ctg}/${MD}) " >> ${MD}
+  printf "| [${ctg} List](${ctg}/${LI}) |\n" >> ${MD}
 
   # Tables of Music and Audiobook artists
   echo "# [${ctg}](${ctg}/${MD})" > ${ctg}/${MD}
   echo "" >> ${ctg}/${MD}
   echo "- [All ${ctg}](${ctg}/${MD})" >> ${ctg}/${MD}
   echo "" >> ${ctg}/${MD}
-  echo "| Artist Folder | Artist Folder | Artist Folder |" >> ${ctg}/${MD}
+  echo "| Author/Artist | Author/Artist | Author/Artist |" >> ${ctg}/${MD}
   echo "| ------------- | ------------- | ------------- |" >> ${ctg}/${MD}
   numcol=0
   for i in ${ctg}/*; do
@@ -59,22 +66,22 @@ do
     [ "$i" == "${ctg}/*" ] && continue
     [ -d "$i" ] || continue
     avi=$(basename "$i")
-    printf "| [${avi} Songs](<$i/${MD}>) " >> ${ctg}/${MD}
+    printf "| [${avi} ${ctg}](<$i/${MD}>) " >> ${ctg}/${MD}
     ((numcol++))
     [ ${numcol} -eq 3 ] && {
       printf "|\n" >> ${ctg}/${MD}
       numcol=0
     }
   done
-  close_table ${numcol}
+  close_table ${numcol} ${ctg}/${MD}
   [ -x Scripts/${ctg}/mkmarkdown ] && Scripts/${ctg}/mkmarkdown
 done
 
 # Tables of Movie/RV/Video models
 for ctg in Movies TV Videos
 do
-  echo "- [${ctg} Table](${ctg}/${MD})" >> ${MD}
-  echo "- [${ctg} List](${ctg}/${LI})" >> ${MD}
+  printf "| [${ctg} Table](${ctg}/${MD}) " >> ${MD}
+  printf "| [${ctg} List](${ctg}/${LI}) |\n" >> ${MD}
 
   echo "# [${ctg}](${ctg}/${MD})" > ${ctg}/${MD}
   echo "" >> ${ctg}/${MD}
@@ -99,14 +106,14 @@ do
       numcol=0
     }
   done < <(find -L ${ctg} -type d | sort)
-  close_table ${numcol}
+  close_table ${numcol} ${ctg}/${MD}
   echo "" >> ${ctg}/${MD}
   [ -x Scripts/${ctg}/mkmarkdown ] && Scripts/${ctg}/mkmarkdown
 done
 
 # Table of Image models
-echo "- [Images Table](Pictures/${MD})" >> ${MD}
-echo "- [Images List](Pictures/${LI})" >> ${MD}
+printf "| [Images Table](Pictures/${MD}) " >> ${MD}
+printf "| [Images List](Pictures/${LI}) |\n" >> ${MD}
 
 echo "# [Images](Pictures/${MD})" >> Pictures/${MD}
 echo "" >> Pictures/${MD}
@@ -126,6 +133,6 @@ while IFS= read -r i; do
     numcol=0
   }
 done < <(find -L Pictures -type d | sort)
-close_table ${numcol}
+close_table ${numcol} Pictures/${MD}
 echo "" >> Pictures/${MD}
 [ -x Scripts/Pictures/mkmarkdown ] && Scripts/Pictures/mkmarkdown

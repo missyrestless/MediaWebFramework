@@ -37,34 +37,8 @@ getlen() {
 verbose=
 [ "$1" == "-v" ] && verbose=1
 
-cp ${SCRIPT_PATH}/../../Snippets/Movies/pre.md slides.md
-cat ${SCRIPT_PATH}/../../Snippets/Movies/style.js >> slides.md
-
 have_probe=$(type -p ffprobe)
 deflen=30000
-first=1
-while IFS= read -r j; do
-  [ "${first}" ] || echo "---" >> slides.md
-  first=
-  echo "" >> slides.md
-  if [ "${have_probe}" ]; then
-    [ "${verbose}" ] && echo "Probing $j"
-    duration=$(getlen "$j")
-    [ ${duration} -lt ${deflen} ] && duration=${deflen}
-  else
-    duration=${deflen}
-  fi
-  echo "<span data-duration=\"${duration}\"></span>" >> slides.md
-  echo "" >> slides.md
-  echo "<video src=\"$j\" controls autoplay loop></video>" >> slides.md
-  echo "" >> slides.md
-done < <(find -L . -type f \( -name "*.mp4" -o -name "*.m4v" \))
- 
-cat ${SCRIPT_PATH}/../../duration.js >> slides.md
-echo "" >> slides.md
-cat ${SCRIPT_PATH}/../../audio.js >> slides.md
-
-${MARP} --html --theme ${SCRIPT_PATH}/../../gaia.scss slides.md -o slides.html
 
 for avi in *
 do

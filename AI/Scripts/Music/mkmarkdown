@@ -1,0 +1,55 @@
+#!/bin/bash
+
+# Output markdown filename
+MD="MEDIA.md"
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+[ -d ../../Music ] || mkdir -p ../../Music
+cd ../../Music
+
+if [ -f Nara/I_Will_Be_the_Stillness.mp3 ]; then
+  echo "# AI Generated Music" > ${MD}
+  echo "" >> ${MD}
+  echo "These audio files were all generated using AI." >> ${MD}
+else
+  echo "# Music" > ${MD}
+fi
+
+echo "" >> ${MD}
+for avi in *
+do
+  [ -d "${avi}" ] || continue
+  [ "${avi}" == "*" ] && continue
+  [ "${avi}" == "tmp" ] && continue
+  echo "## [${avi}](<${avi}/MEDIA.md>)" >> ${MD}
+  echo "" >> ${MD}
+  find -L "${avi}" -type f \
+    \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | while read i
+  do
+    echo "- [$i](<${i}>)" >> ${MD}
+  done
+  echo "" >> ${MD}
+  cd "${avi}"
+  if [ -f ../Nara/I_Will_Be_the_Stillness.mp3 ]; then
+    echo "# AI Generated Music by ${avi}" > ${MD}
+    echo "" >> ${MD}
+    echo "These audio files by ${avi} were all generated using AI." >> ${MD}
+  else
+    echo "# Music by ${avi}" > ${MD}
+  fi
+  echo "" >> ${MD}
+  find -L . -type f \
+    \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | while read j
+  do
+    echo "- [$j](<${j}>)" >> ${MD}
+  done
+  echo "" >> ${MD}
+  cd ..
+done

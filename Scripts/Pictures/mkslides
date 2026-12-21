@@ -27,21 +27,6 @@ else
   fi
 fi
 
-cp ${SCRIPT_PATH}/../../Snippets/Pictures/pre.md slides.md
-
-find -L . -type f \
-  \( -name "*.png" -o -name "*.jpg" -o -name "*.gif" \) | while read j
-do
-  echo "---" >> slides.md
-  echo "" >> slides.md
-  echo "![bg contain]($j)" >> slides.md
-  echo "" >> slides.md
-done
-
-cat ${SCRIPT_PATH}/../../autoplay.js | sed -e "s/30000/9000/" >> slides.md
-
-${MARP} --html --theme ${SCRIPT_PATH}/../../gaia.scss slides.md -o slides.html
-
 for avi in *
 do
   [ -d "${avi}" ] || continue

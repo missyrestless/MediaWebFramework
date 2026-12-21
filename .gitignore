@@ -1,25 +1,28 @@
 # Ignore media folders
+AI/Videos
+AI/Music
+AI/Pictures
 Videos
 Music
 Pictures
-AI
 Audiobooks
 Movies
 TV
 MEDIA.md
 Scripts/SyncMedia
 
+!AI/Scripts/Videos/
+!AI/Scripts/Music/
+!AI/Scripts/Pictures/
 !Scripts/Videos/
 !Scripts/Music/
 !Scripts/Pictures/
-!Scripts/AI
 !Scripts/Audiobooks
 !Scripts/Movies
 !Scripts/TV
 !Snippets/Videos/
 !Snippets/Music/
 !Snippets/Pictures/
-!Snippets/AI
 !Snippets/Audiobooks
 !Snippets/Movies
 !Snippets/TV
