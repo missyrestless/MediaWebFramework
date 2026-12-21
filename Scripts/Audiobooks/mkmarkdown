@@ -1,0 +1,43 @@
+#!/bin/bash
+
+# Output markdown filename
+MD="MEDIA.md"
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+[ -d ../../Audiobooks ] || mkdir -p ../../Audiobooks
+cd ../../Audiobooks
+
+echo "# Audiobooks" > ${MD}
+
+echo "" >> ${MD}
+for avi in *
+do
+  [ -d "${avi}" ] || continue
+  [ "${avi}" == "*" ] && continue
+  [ "${avi}" == "tmp" ] && continue
+  echo "## [${avi}](<${avi}/MEDIA.md>)" >> ${MD}
+  echo "" >> ${MD}
+  find -L "${avi}" -type f \
+    \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | while read i
+  do
+    echo "- [$i](<${i}>)" >> ${MD}
+  done
+  echo "" >> ${MD}
+  cd "${avi}"
+  echo "# Audiobooks by ${avi}" > ${MD}
+  echo "" >> ${MD}
+  find -L . -type f \
+    \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | while read j
+  do
+    echo "- [$j](<${j}>)" >> ${MD}
+  done
+  echo "" >> ${MD}
+  cd ..
+done

@@ -1,0 +1,47 @@
+#!/bin/bash
+#
+# Setup - remove any existing media links and create new symbolic links to media folders
+#
+ARC_DIR_PRO="/Volumes/PRO-G40/media"
+ARC_DIR="/Volumes/WD_My_Passport_4TB/media"
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+cd ..
+
+MEDIA=
+if [ -d "${ARC_DIR}" ]; then
+  MEDIA="${ARC_DIR}"
+else
+  if [ -d "${ARC_DIR_PRO}" ]; then
+    MEDIA="${ARC_DIR_PRO}"
+  else
+    echo "ERROR: Cannot locate media"
+    exit 1
+  fi
+fi
+
+for folder in Audiobooks Movies Music Videos Pictures TV
+do
+  if [ -L "${folder}" ]; then
+    rm -f "${folder}"
+    if [ -d "${MEDIA}/${folder}" ]; then
+      ln -s "${MEDIA}/${folder}" .
+    else
+      echo "WARNING: ${MEDIA}/${folder} is not a folder. Not linked."
+    fi
+  else
+    [ -d "${folder}" ] && rm -rf "${folder}"
+    if [ -d "${MEDIA}/${folder}" ]; then
+      ln -s "${MEDIA}/${folder}" .
+    else
+      echo "WARNING: ${MEDIA}/${folder} is not a folder. Not linked."
+    fi
+  fi
+done

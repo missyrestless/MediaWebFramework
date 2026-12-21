@@ -1,4 +1,8 @@
 all: clean
+	Scripts/Movies/updthumbs
+	Scripts/Movies/mkslides
+	Scripts/TV/updthumbs
+	Scripts/TV/mkslides
 	Scripts/Videos/updthumbs
 	Scripts/Videos/mkslides
 	Scripts/Pictures/mkslides
@@ -9,6 +13,9 @@ ai:
 
 real:
 	Scripts/SetupReal
+
+setup:
+	Scripts/Setup
 
 archive zip:
 	Scripts/mkarchive
@@ -47,6 +54,7 @@ help:
 	@echo "make zip     - Create a zip archive of the media folders"
 	@echo "make ai      - Delete media files, copy AI media, generate markdown and html"
 	@echo "make real    - Delete media files, copy real media, generate markdown and html"
+	@echo "make setup   - Delete media folders, symlink media folders"
 	@echo "make mv      - Move downloaded media from Downloads folder and into model/artist folders"
 	@echo "make sum     - Identify duplicate media files"
 	@echo "make release - Generate a Github release from the current repository main branch"
