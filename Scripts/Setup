@@ -27,7 +27,7 @@ else
   fi
 fi
 
-for folder in Audiobooks Movies Music Videos Pictures TV
+for folder in AI Audiobooks Movies Music Videos Pictures TV
 do
   if [ -L "${folder}" ]; then
     rm -f "${folder}"

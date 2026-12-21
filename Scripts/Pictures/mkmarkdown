@@ -23,7 +23,7 @@ else
 fi
 
 echo "" >> ${MD}
-echo "## [Slideshow of All Images](slides.html)" >> ${MD}
+echo "## Images" >> ${MD}
 echo "" >> ${MD}
 for avi in *
 do

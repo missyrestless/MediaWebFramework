@@ -1,0 +1,77 @@
+#!/bin/bash
+#
+# mvem - move media files from the Downloads folder to the respective tmp folder
+#        move the renamed media files from the tmp folder to the model folders
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+[ -d ../../AI ] || mkdir -p ../../AI
+cd ../../AI
+
+[ -d tmp ] || mkdir tmp
+
+# Rename any jpeg to jpg
+for i in ${HOME}/Downloads/*.jpeg
+do
+  [ "$i" == "${HOME}/Downloads/*.jpeg" ] && continue
+  j=$(echo "$i" | sed -e "s/.jpeg$/.jpg/")
+  mv "$i" "$j"
+done
+
+for pref in kindroid 17
+do
+  have_dl=
+  for i in ${HOME}/Downloads/${pref}*.jpg
+  do
+    [ "$i" == "${HOME}/Downloads/${pref}*.jpg" ] && continue
+    have_dl=1
+    break
+  done
+  [ "${have_dl}" ] && mv ${HOME}/Downloads/${pref}*.jpg tmp
+  have_dl=
+  for i in ${HOME}/Downloads/${pref}*.png
+  do
+    [ "$i" == "${HOME}/Downloads/${pref}*.png" ] && continue
+    have_dl=1
+    break
+  done
+  [ "${have_dl}" ] && mv ${HOME}/Downloads/${pref}*.png tmp
+done
+
+# Rename any jpeg to jpg
+for i in tmp/*.jpeg
+do
+  [ "$i" == "tmp/*.jpeg" ] && continue
+  j=$(echo "$i" | sed -e "s/.jpeg$/.jpg/")
+  mv "$i" "$j"
+done
+
+for i in tmp/*.jpg tmp/*.png
+do
+  [ "$i" == "tmp/*.jpg" ] && continue
+  [ "$i" == "tmp/*.png" ] && continue
+  j=$(basename "$i")
+  k=$(echo "$j" | awk -F '_' '{ print $1 }')
+  l=$(echo "$j" | awk -F '_' '{ print $2 }')
+  if [ -d "$k" ]; then
+    if [ -f "$k/$j" ]; then
+      echo "$k/$j already exists. Skipping."
+    else
+      mv "$i" "$k/$j"
+    fi
+  else
+    if [ -d "$l" ]; then
+      if [ -f "$l/$j" ]; then
+        echo "$l/$j already exists. Skipping."
+      else
+        mv "$i" "$l/$j"
+      fi
+    fi
+  fi
+done

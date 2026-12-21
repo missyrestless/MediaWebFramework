@@ -1,0 +1,25 @@
+#!/bin/bash
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+[ -d ../../Music ] || mkdir -p ../../Music
+cd ../../Music
+
+for avi in *
+do
+  [ -d "${avi}" ] || continue
+  [ "${avi}" == "*" ] && continue
+  [ "${avi}" == "tmp" ] && continue
+  find "${avi}" -type f -name "*.m4a" | while read i
+  do
+    j=$(echo "$i" | sed -e "s/.m4a$/.mp4/")
+    ffmpeg -i "$i" -c copy "$j"
+#   rm -f "$i"
+  done
+done
