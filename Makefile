@@ -1,4 +1,8 @@
 all: clean
+	AI/Scripts/Videos/updthumbs
+	AI/Scripts/Videos/mkslides
+	AI/Scripts/Pictures/mkslides
+	AI/Scripts/mkmarkdown
 	Scripts/Movies/updthumbs
 	Scripts/Movies/mkslides
 	Scripts/TV/updthumbs

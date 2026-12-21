@@ -27,19 +27,19 @@ else
   fi
 fi
 
-for folder in AI Audiobooks Movies Music Videos Pictures TV
+for folder in AI/Music AI/Pictures AI/Videos Audiobooks Movies Music Videos Pictures TV
 do
   if [ -L "${folder}" ]; then
     rm -f "${folder}"
     if [ -d "${MEDIA}/${folder}" ]; then
-      ln -s "${MEDIA}/${folder}" .
+      ln -s "${MEDIA}/${folder}" "${folder}"
     else
       echo "WARNING: ${MEDIA}/${folder} is not a folder. Not linked."
     fi
   else
     [ -d "${folder}" ] && rm -rf "${folder}"
     if [ -d "${MEDIA}/${folder}" ]; then
-      ln -s "${MEDIA}/${folder}" .
+      ln -s "${MEDIA}/${folder}" "${folder}"
     else
       echo "WARNING: ${MEDIA}/${folder} is not a folder. Not linked."
     fi
