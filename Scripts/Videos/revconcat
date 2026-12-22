@@ -96,7 +96,7 @@ ffmpeg -f concat -safe 0 -i <(printf "file '$PWD/%s'\n" ${VID_1} ${RID_1}) -c co
 
 # Concatentate and fade transition the doubled videos
 D=1.5
-OFF=$(bc <<< "$(ffprobe -v error -show_entries format=duration -of csv=p=0 ${VID_00}) - $D")
+OFF=$(bc <<< "$(ffprobe -v error -show_entries format=duration -of csv=p=0 ${VID_00}) - $D" 2>/dev/null)
 ffmpeg -i ${VID_00} -i ${VID_11} \
   -filter_complex "[0:v][1:v]xfade=transition=dissolve:duration=$D:offset=$OFF,format=yuv420p[v];[0:a][1:a]acrossfade=d=$D[a]" \
   -map "[v]" -map "[a]" ${VID_OUT}

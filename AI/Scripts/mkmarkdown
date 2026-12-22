@@ -68,6 +68,41 @@ for i in Music/*; do
 done
 close_table ${numcol} ${MD}
 close_table ${numcol} Music/${MD}
+cd Music
+for avi in *
+do
+  [ -d "${avi}" ] || continue
+  [ "${avi}" == "*" ] && continue
+  [ "${avi}" == "tmp" ] && continue
+  cd "${avi}"
+  if [ -f ../Nara/I_Will_Be_the_Stillness.mp3 ]; then
+    echo "# AI Generated Music by ${avi}" > ${MD}
+    echo "" >> ${MD}
+    echo "These audio files of ${avi} were all generated using AI." >> ${MD}
+  else
+    echo "# Songs by ${avi}" > ${MD}
+  fi
+  echo "" >> ${MD}
+  echo "- [${avi} Songs List](LIST.md)" >> ${MD}
+  echo "" >> ${MD}
+  echo "| ${avi} Song | ${avi} Song | ${avi} Song |" >> ${MD}
+  echo "| ----------- | ----------- | ----------- |" >> ${MD}
+  numcol=0
+  while IFS= read -r i; do
+    j=$(echo $i | sed -e "s/.mp4$//" -e "s/.wav$//" -e "s/.mp3$//" -e "s/_/ /g")
+    printf "| [$j](<$i>) " >> ${MD}
+    ((numcol++))
+    [ ${numcol} -eq 3 ] && {
+      printf "|\n" >> ${MD}
+      numcol=0
+    }
+  done < <(find -L . -type f \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | sort)
+  cd ..
+done
+
+cd "${SCRIPT_PATH}"
+cd ..
+
 [ -x Scripts/Music/mkmarkdown ] && Scripts/Music/mkmarkdown
 
 # Table of Video models
@@ -114,6 +149,42 @@ done < <(find -L Videos -type d | sort)
 close_table ${numcol} ${MD}
 close_table ${numcol} Videos/${MD}
 echo "" >> ${MD}
+cd Videos
+for avi in *
+do
+  [ -d "${avi}" ] || continue
+  [ "${avi}" == "*" ] && continue
+  [ "${avi}" == "tmp" ] && continue
+  cd "${avi}"
+  if [ -f ../Maya/Maya_Thunder_Top_Good.mp4 ]; then
+    echo "# AI Generated Videos of ${avi}" > ${MD}
+    echo "" >> ${MD}
+    echo "These video files of ${avi} were all generated using AI." >> ${MD}
+  else
+    echo "# Videos of ${avi}" > ${MD}
+  fi
+  echo "" >> ${MD}
+  echo "- [${avi} Videos List](LIST.md)" >> ${MD}
+  echo "- [${avi} Videos Slideshow](slides.html)" >> ${MD}
+  echo "" >> ${MD}
+  echo "| ${avi} Video | ${avi} Video | ${avi} Video |" >> ${MD}
+  echo "| ------------ | ------------ | ------------ |" >> ${MD}
+  numcol=0
+  while IFS= read -r i; do
+    j=$(echo $i | sed -e "s/.mp4$//" -e "s/.m4v$//" -e "s/_/ /g")
+    printf "| [$j](<$i>) " >> ${MD}
+    ((numcol++))
+    [ ${numcol} -eq 3 ] && {
+      printf "|\n" >> ${MD}
+      numcol=0
+    }
+  done < <(find -L . -type f \( -name "*.mp4" -o -name "*.m4v" \) | sort)
+  cd ..
+done
+
+cd "${SCRIPT_PATH}"
+cd ..
+
 [ -x Scripts/Videos/mkmarkdown ] && Scripts/Videos/mkmarkdown
 
 # Table of Image models
@@ -154,4 +225,41 @@ done < <(find -L Pictures -type d | sort)
 close_table ${numcol} ${MD}
 close_table ${numcol} Pictures/${MD}
 echo "" >> ${MD}
+
+cd Pictures
+for avi in *
+do
+  [ -d "${avi}" ] || continue
+  [ "${avi}" == "*" ] && continue
+  [ "${avi}" == "tmp" ] && continue
+  cd "${avi}"
+  if [ -f ../Sable/Sable_Port_Ready_Good.jpg ]; then
+    echo "# AI Generated Images of ${avi}" > ${MD}
+    echo "" >> ${MD}
+    echo "These image files of ${avi} were all generated using AI." >> ${MD}
+  else
+    echo "# Images of ${avi}" > ${MD}
+  fi
+  echo "" >> ${MD}
+  echo "- [${avi} Images List](LIST.md)" >> ${MD}
+  echo "- [${avi} Images Slideshow](slides.html)" >> ${MD}
+  echo "" >> ${MD}
+  echo "| ${avi} Image | ${avi} Image | ${avi} Image |" >> ${MD}
+  echo "| ------------ | ------------ | ------------ |" >> ${MD}
+  numcol=0
+  while IFS= read -r i; do
+    j=$(echo $i | sed -e "s/.png$//" -e "s/.jpg$//" -e "s/.gif$//" -e "s/_/ /g")
+    printf "| [$j](<$i>) " >> ${MD}
+    ((numcol++))
+    [ ${numcol} -eq 3 ] && {
+      printf "|\n" >> ${MD}
+      numcol=0
+    }
+  done < <(find -L . -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.gif" \) | sort)
+  cd ..
+done
+
+cd "${SCRIPT_PATH}"
+cd ..
+
 [ -x Scripts/Pictures/mkmarkdown ] && Scripts/Pictures/mkmarkdown
