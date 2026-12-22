@@ -1,16 +1,32 @@
 # Ignore media folders
+AI/Videos
+AI/Music
+AI/Pictures
 Videos
 Music
 Pictures
+Audiobooks
+Movies
+TV
 MEDIA.md
 Scripts/SyncMedia
+AI/Scripts/SyncMedia
 
+!AI/Scripts/Videos/
+!AI/Scripts/Music/
+!AI/Scripts/Pictures/
 !Scripts/Videos/
 !Scripts/Music/
 !Scripts/Pictures/
+!Scripts/Audiobooks
+!Scripts/Movies
+!Scripts/TV
 !Snippets/Videos/
 !Snippets/Music/
 !Snippets/Pictures/
+!Snippets/Audiobooks
+!Snippets/Movies
+!Snippets/TV
 
 # Add media to repository issues and links to that stored media
 # rather than adding the media with commits to the repository

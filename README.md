@@ -93,16 +93,21 @@ the currently visible slide are paused. The script details are in [Enhancements.
 
 After following the setup procedure described above and running `make`,
 HTML documents and slideshows will be generated using the media files
-located in the `Music`, `Videos`, and `Pictures` folders. The resulting
-file and folder structure will be suitable for local access via `file:///`
-URLs or ready for upload to a website.
+located in the `Audiobooks`, `Movies`, `Music`, `TV`, `Videos`, and `Pictures`
+folders. The resulting file and folder structure will be suitable for local
+access via `file:///` URLs or ready for upload to a website.
 
 After loading media files and running `make`, the generated HTML/Slideshow
 output from the Media Web Framework can be accessed at [MEDIA.md](MEDIA.md).
 
 Content in the subfolders can be accessed at:
 
+- [AI Generated Images in AI/Pictures/MEDIA.md](AI/Pictures/MEDIA.md)
+- [AI Generated Videos in AI/Videos/MEDIA.md](AI/Videos/MEDIA.md)
+- [AI Generated Music in AI/Music/MEDIA.md](AI/Music/MEDIA.md)
 - [Images in Pictures/MEDIA.md](Pictures/MEDIA.md)
 - [Videos in Videos/MEDIA.md](Videos/MEDIA.md)
 - [Music in Music/MEDIA.md](Music/MEDIA.md)
-
+- [Audiobooks in Audiobooks/MEDIA.md](Audiobooks/MEDIA.md)
+- [Movies in Movies/MEDIA.md](Movies/MEDIA.md)
+- [TV in TV/MEDIA.md](TV/MEDIA.md)

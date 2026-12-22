@@ -1,0 +1,32 @@
+#!/bin/bash
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+[ -d ../../TV ] || mkdir -p ../../TV
+cd ../../TV
+
+rm -f /tmp/sums$$
+touch /tmp/sums$$
+
+for i in */*.mp4
+do
+   cksum "$i" >> /tmp/sums$$
+done
+
+sort /tmp/sums$$ |  awk '
+  { key = $1 SUBSEP $2 }
+  key == prev_key {
+    if (!printed) { print prev_line; printed = 1 }
+    print $0
+  }
+  key != prev_key { printed = 0 }
+  { prev_key = key; prev_line = $0 }
+'
+
+rm -f /tmp/sums$$

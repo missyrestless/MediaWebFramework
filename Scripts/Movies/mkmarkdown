@@ -1,0 +1,59 @@
+#!/bin/bash
+
+# Output markdown filename
+MD="LIST.md"
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+[ -d ../../Movies ] || mkdir -p ../../Movies
+cd ../../Movies
+
+echo "# Movies" > ${MD}
+echo "" >> ${MD}
+
+for avi in *
+do
+  [ -d "${avi}" ] || continue
+  [ "${avi}" == "*" ] && continue
+  [ "${avi}" == "tmp" ] && continue
+  echo "## [${avi}](<${avi}/${MD}>)" >> ${MD}
+  echo "" >> ${MD}
+  echo "| Thumbnail | Title |" >> ${MD}
+  echo "| :-------- | :---- |" >> ${MD}
+  find -L "${avi}" -type f \( -name "*.mp4" -o -name "*.m4v" \) | while read i
+  do
+    vdir=$(dirname "$i")
+    vnam=$(basename "$i" | sed -e "s/.mp4$//" -e "s/.m4v$//")
+    snam=$(echo "${vnam}" | sed -e "s/_/ /g")
+    if [ -f "${vdir}"/Thumbs/"${vnam}".png ]; then
+      echo "| <img src=\"${vdir}/Thumbs/${vnam}.png\"> | [${snam}](<${i}>) |" >> ${MD}
+    else
+      echo "|  | [${snam}](<${i}>) |" >> ${MD}
+    fi
+  done
+  echo "" >> ${MD}
+  cd "${avi}"
+  echo "# Movies of ${avi}" > ${MD}
+  echo "" >> ${MD}
+  echo "| Thumbnail | Title |" >> ${MD}
+  echo "| :-------- | :---- |" >> ${MD}
+  find -L . -type f \( -name "*.mp4" -o -name "*.m4v" \) | while read j
+  do
+    vdir=$(dirname "$j")
+    vnam=$(basename "$j" | sed -e "s/.mp4$//" -e "s/.m4v$//")
+    snam=$(echo "${vnam}" | sed -e "s/_/ /g")
+    if [ -f "${vdir}"/Thumbs/"${vnam}".png ]; then
+      echo "| <img src=\"${vdir}/Thumbs/${vnam}.png\"> | [${snam}](<${j}>) |" >> ${MD}
+    else
+      echo "|  | [${snam}](<${j}>) |" >> ${MD}
+    fi
+  done
+  echo "" >> ${MD}
+  cd ..
+done

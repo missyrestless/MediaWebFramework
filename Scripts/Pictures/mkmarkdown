@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Output markdown filename
-MD="MEDIA.md"
+MD="LIST.md"
 
 SCRIPT_PATH="$(
   cd "$(dirname "$0")"
@@ -23,14 +23,14 @@ else
 fi
 
 echo "" >> ${MD}
-echo "## [Slideshow of All Images](slides.html)" >> ${MD}
+echo "## Images" >> ${MD}
 echo "" >> ${MD}
 for avi in *
 do
   [ -d "${avi}" ] || continue
   [ "${avi}" == "*" ] && continue
   [ "${avi}" == "tmp" ] && continue
-  echo "## [${avi}](<${avi}/MEDIA.md>)" >> ${MD}
+  echo "## [${avi}](<${avi}/${MD}>)" >> ${MD}
   echo "" >> ${MD}
   echo "- [${avi} Slideshow](<${avi}/slides.html>)" >> ${MD}
   find -L "${avi}" -type f \

@@ -1,0 +1,25 @@
+#!/bin/bash
+#
+# mkarchive - create a zip archive of the existing media files
+#             the archive will be created as MediaArchive-<version>.zip
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+cd ..
+
+if [ -f VERSION ]; then
+  source VERSION
+else
+  echo "ERROR: missing VERSION"
+  exit 1
+fi
+
+rm -f MediaArchive-${VERSION}.zip
+
+zip -r MediaArchive-${VERSION}.zip Music Videos Pictures

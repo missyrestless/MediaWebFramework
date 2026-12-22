@@ -1,0 +1,49 @@
+#!/bin/bash
+#
+# mvem - move media files from the Downloads folder to the respective tmp folder
+#        move the renamed media files from the tmp folder to the model folders
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+[ -d ../../Videos ] || mkdir -p ../../Videos
+cd ../../Videos
+
+[ -d tmp ] || mkdir tmp
+
+have_dl=
+for i in ${HOME}/Downloads/kindroid*.mp4
+do
+  [ "$i" == "${HOME}/Downloads/kindroid*.mp4" ] && continue
+  have_dl=1
+  break
+done
+[ "${have_dl}" ] && mv ${HOME}/Downloads/kindroid*.mp4 tmp
+
+for i in tmp/*.mp4
+do
+  [ "$i" == "tmp/*.mp4" ] && continue
+  j=$(basename "$i")
+  k=$(echo "$j" | awk -F '_' '{ print $1 }')
+  l=$(echo "$j" | awk -F '_' '{ print $2 }')
+  if [ -d "$k" ]; then
+    if [ -f "$k/$j" ]; then
+      echo "$k/$j already exists. Skipping."
+    else
+      mv "$i" "$k/$j"
+    fi
+  else
+    if [ -d "$l" ]; then
+      if [ -f "$l/$j" ]; then
+        echo "$l/$j already exists. Skipping."
+      else
+        mv "$i" "$l/$j"
+      fi
+    fi
+  fi
+done

@@ -1,0 +1,37 @@
+#!/bin/bash
+#
+# revconcat - double the length of each by concatenating a reversed video with forward audio
+#             then concatenate with dissolve the two doubled & reversed videos
+
+VID_0="Sakura_Self.mp4"
+RID_0="Sakura_Self_R.mp4"
+VID_1="Sakura_Self_M.mp4"
+VID_OUT="Sakura_Self_Double_Mute.mp4"
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+[ -d ../../Videos/Sakura ] || {
+  echo "ERROR: cannot locate Videos/Sakura folder"
+  exit 1
+}
+
+cd ../../Videos/Sakura
+
+[ -f "${VID_0}" ] || {
+  echo "ERROR: cannot locate ${VID_0}"
+  exit 1
+}
+
+# Double the length of each by concatenating a reversed video with stripped audio
+ffmpeg -i ${VID_0} -vf reverse -an ${RID_0}
+ffmpeg -i ${VID_0} -c:v copy -an ${VID_1}
+ffmpeg -f concat -safe 0 -i <(printf "file '$PWD/%s'\n" ${RID_0} ${VID_1}) -c copy ${VID_OUT}
+
+# Clean up intermediary files
+rm -f ${RID_0} ${VID_1}

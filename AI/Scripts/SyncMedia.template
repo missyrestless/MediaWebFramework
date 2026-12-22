@@ -1,0 +1,170 @@
+#!/bin/bash
+#
+# SyncMedia - synchronize local media storage with remote server using rsync
+#
+## BEGIN Site Customization
+## Adjust these to suit your platforms and sync paths <-- ADJUST FILE PATHS, DESTINATIONS, HOSTS
+#
+#  Media files in the Framework that an be used to identify AI vs Real media hierarchies
+__AI__="Path_to_AI_media_file"
+_REAL_="Path_to_Real_media_file"
+
+# Rsync users and Host addresses
+LIN_HOST="__Linux_IP_or_Hostname"
+MAC_HOST="__Mac_IP_or_Hostname"
+LIN_USER="__Linux_Rsync_User"
+MAC_USER="__Mac_Rsync_User"
+
+# Paths to sync folders on two systems
+# If only using one rsync backup then leave the second blank
+MAC_DEST="/Path/To/Mac/Folder"
+LIN_DEST="/path/to/Linux/Directory"
+#
+## END Site Customization
+
+MOVS="Videos"
+MUSE="Music"
+PICS="Pictures"
+
+platform=$(uname -s)
+if [ "${platform}" == "Darwin" ]; then
+  # Mac destination folders
+  LDEST="${MAC_DEST}"
+  RDEST="${LIN_DEST}"
+  # Mac user@host
+  HST="${LIN_USER}@${LIN_HOST}"
+else
+  # Linux destination folders
+  LDEST="${LIN_DEST}"
+  RDEST="${MAC_DEST}"
+  # Linux user@host
+  HST="${MAC_USER}@${MAC_HOST}"
+fi
+
+[ "${__AI__}" == "Path_to_AI_media_file" ] && {
+  echo "WARNING: __AI__ not set to custom path"
+}
+[ "${_REAL_}" == "Path_to_Real_media_file" ] && {
+  echo "WARNING: _REAL_ not set to custom path"
+}
+[ "${LIN_HOST}" == "__Linux_IP_or_Hostname" ] && {
+  echo "WARNING: LIN_HOST not set to custom host"
+}
+[ "${MAC_HOST}" == "__Mac_IP_or_Hostname" ] && {
+  echo "WARNING: MAC_HOST not set to custom host"
+}
+[ "${LIN_USER}" == "__Linux_Rsync_User" ] && {
+  echo "WARNING: LIN_USER not set to custom user"
+}
+[ "${MAC_USER}" == "__Mac_Rsync_User" ] && {
+  echo "WARNING: MAC_USER not set to custom user"
+}
+[ "${MAC_DEST}" == "/Path/To/Mac/Folder" ] && {
+  echo "WARNING: MAC_DEST not set to custom path"
+}
+[ "${LIN_DEST}" == "/path/to/Linux/Directory" ] && {
+  echo "WARNING: LIN_DEST not set to custom path"
+}
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+cd ..
+
+usage() {
+  printf "\nUsage: SyncMedia [-h] [-n] [-l] [-p] [-r]"
+  printf "\nWhere:"
+  printf "\n\t-n indicates dry-run, tell me what you would do without doing anything"
+  printf "\n\t-l indicates local sync only"
+  printf "\n\t-p indicates pull rather than push sync (modifies MediaWebFramework/[Videos Music Pictures]"
+  printf "\n\t-r indicates remote sync only"
+  printf "\n\t-h indicates display this usage message and exit\n"
+  exit 1
+}
+
+run_rsync() {
+  if [ "${tell}" ]; then
+    echo "rsync $*"
+  else
+    rsync $*
+  fi
+}
+
+if [ -f "${__AI__}" ]; then
+  MEDIA="AI"
+else
+  if [ -f "${_REAL_}" ]; then
+    MEDIA="Real"
+  else
+    echo "Cannot locate identifying media. Exiting."
+    exit 1
+  fi
+fi
+
+pull=
+lofile=1
+remote=1
+tell=
+while getopts ":nlprhu" flag; do
+  case $flag in
+    l)
+      lofile=1
+      remote=
+      ;;
+    n)
+      tell=1
+      ;;
+    p)
+      pull=1
+      ;;
+    r)
+      lofile=
+      remote=1
+      ;;
+    h|u)
+      usage
+      ;;
+    \?)
+      echo "Invalid option: $flag"
+      usage
+      ;;
+  esac
+done
+shift $(( OPTIND - 1 ))
+
+[ "${LDEST}" ] || lofile=
+[ "${RDEST}" ] || remote=
+[ "${lofile}" ] || [ "${remote}" ] || {
+  echo "ERROR: Neither local or remote sync is enabled. Check your sync paths and command arguments."
+  exit 1
+}
+
+if [ "${pull}" ]; then
+  if [ "${lofile}" ]; then
+    run_rsync -a -H --delete "${LDEST}/${MEDIA}/${MOVS}/" "${MOVS}"
+    run_rsync -a -H --delete "${LDEST}/${MEDIA}/${MUSE}/" "${MUSE}"
+    run_rsync -a -H --delete "${LDEST}/${MEDIA}/${PICS}/" "${PICS}"
+  else
+    run_rsync -a -H --delete "${HST}:${RDEST}/${MEDIA}/${MOVS}/" "${MOVS}"
+    run_rsync -a -H --delete "${HST}:${RDEST}/${MEDIA}/${MUSE}/" "${MUSE}"
+    run_rsync -a -H --delete "${HST}:${RDEST}/${MEDIA}/${PICS}/" "${PICS}"
+  fi
+else
+  # Sync to local volume
+  [ "${lofile}" ] && {
+    run_rsync -a -H --delete "${MOVS}/" "${LDEST}/${MEDIA}/${MOVS}"
+    run_rsync -a -H --delete "${MUSE}/" "${LDEST}/${MEDIA}/${MUSE}"
+    run_rsync -a -H --delete "${PICS}/" "${LDEST}/${MEDIA}/${PICS}"
+  }
+  # Sync to remote storage
+  [ "${remote}" ] && {
+    run_rsync -a -H --delete "${MOVS}/" "${HST}:${RDEST}/${MEDIA}/${MOVS}"
+    run_rsync -a -H --delete "${MUSE}/" "${HST}:${RDEST}/${MEDIA}/${MUSE}"
+    run_rsync -a -H --delete "${PICS}/" "${HST}:${RDEST}/${MEDIA}/${PICS}"
+  }
+fi
