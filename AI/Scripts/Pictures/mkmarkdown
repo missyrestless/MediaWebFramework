@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Output markdown filename
-MD="MEDIA.md"
+MD="LIST.md"
 
 SCRIPT_PATH="$(
   cd "$(dirname "$0")"

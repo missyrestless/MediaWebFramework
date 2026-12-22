@@ -35,16 +35,16 @@ marp:
 	Scripts/install-marp
 
 mv:
-	Scripts/mvem
+	AI/Scripts/mvem
 
 release:
 	Scripts/mkrelease
 
 sum:
-	Scripts/sumem
+	AI/Scripts/sumem
 
 sync:
-	Scripts/SyncMedia
+	AI/Scripts/SyncMedia
 
 thumbs:
 	Scripts/Videos/mkthumbs

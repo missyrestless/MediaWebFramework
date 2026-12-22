@@ -54,9 +54,9 @@ do
   printf "| [${ctg} List](${ctg}/${LI}) |\n" >> ${MD}
 
   # Tables of Music and Audiobook artists
-  echo "# [${ctg}](${ctg}/${MD})" > ${ctg}/${MD}
+  echo "# ${ctg}" > ${ctg}/${MD}
   echo "" >> ${ctg}/${MD}
-  echo "- [All ${ctg}](${ctg}/${MD})" >> ${ctg}/${MD}
+  echo "- [All ${ctg}](${MD})" >> ${ctg}/${MD}
   echo "" >> ${ctg}/${MD}
   echo "| Author/Artist | Author/Artist | Author/Artist |" >> ${ctg}/${MD}
   echo "| ------------- | ------------- | ------------- |" >> ${ctg}/${MD}
@@ -65,8 +65,9 @@ do
     [ "$i" == "${ctg}/tmp" ] && continue
     [ "$i" == "${ctg}/*" ] && continue
     [ -d "$i" ] || continue
+    j=$(echo "$i" | sed -e "s%${ctg}/%%")
     avi=$(basename "$i")
-    printf "| [${avi} ${ctg}](<$i/${MD}>) " >> ${ctg}/${MD}
+    printf "| [${avi} ${ctg}](<$j/${MD}>) " >> ${ctg}/${MD}
     ((numcol++))
     [ ${numcol} -eq 3 ] && {
       printf "|\n" >> ${ctg}/${MD}
@@ -83,9 +84,9 @@ do
   printf "| [${ctg} Table](${ctg}/${MD}) " >> ${MD}
   printf "| [${ctg} List](${ctg}/${LI}) |\n" >> ${MD}
 
-  echo "# [${ctg}](${ctg}/${MD})" > ${ctg}/${MD}
+  echo "# ${ctg}" > ${ctg}/${MD}
   echo "" >> ${ctg}/${MD}
-  echo "- [All ${ctg}](${ctg}/${MD})" >> ${ctg}/${MD}
+  echo "- [All ${ctg}](${MD})" >> ${ctg}/${MD}
   echo "" >> ${ctg}/${MD}
   echo "| Model ${ctg} | Model Slideshow | Model ${ctg} | Model Slideshow |" >> ${ctg}/${MD}
   echo "| ------------ | --------------- | ------------ | --------------- |" >> ${ctg}/${MD}
@@ -95,10 +96,11 @@ do
     [ "$i" == "${ctg}" ] && continue
     avi=$(basename "$i")
     [ "${avi}" == "Thumbs" ] && continue
+    j=$(echo "$i" | sed -e "s%${ctg}/%%")
     if [ "${avi}" == "Slideshows" ]; then
-      printf "| [Slideshow ${ctg}](<$i/${MD}>) |  " >> ${ctg}/${MD}
+      printf "| [Slideshow ${ctg}](<$j/${MD}>) |  " >> ${ctg}/${MD}
     else
-      printf "| [${avi} ${ctg}](<$i/${MD}>) | [${avi} ${ctg} Slideshow](<$i/slides.html>) " >> ${ctg}/${MD}
+      printf "| [${avi} ${ctg}](<$j/${MD}>) | [${avi} ${ctg} Slideshow](<$j/slides.html>) " >> ${ctg}/${MD}
     fi
     ((numcol++))
     [ ${numcol} -eq 2 ] && {
@@ -115,9 +117,9 @@ done
 printf "| [Images Table](Pictures/${MD}) " >> ${MD}
 printf "| [Images List](Pictures/${LI}) |\n" >> ${MD}
 
-echo "# [Images](Pictures/${MD})" >> Pictures/${MD}
+echo "# Images" >> Pictures/${MD}
 echo "" >> Pictures/${MD}
-echo "- [All Images](Pictures/${MD})" >> Pictures/${MD}
+echo "- [All Images](${MD})" >> Pictures/${MD}
 echo "" >> Pictures/${MD}
 echo "| Model Images | Model Slideshow | Model Images | Model Slideshow |" >> Pictures/${MD}
 echo "| ------------ | --------------- | ------------ | --------------- |" >> Pictures/${MD}
@@ -125,8 +127,9 @@ numcol=0
 while IFS= read -r i; do
   [ "$i" == "Pictures/tmp" ] && continue
   [ "$i" == "Pictures" ] && continue
+  j=$(echo "$i" | sed -e "s%Pictures/%%")
   avi=$(basename "$i")
-  printf "| [${avi} Images](<$i/${MD}>) | [${avi} Slideshow](<$i/slides.html>) " >> Pictures/${MD}
+  printf "| [${avi} Images](<$j/${MD}>) | [${avi} Slideshow](<$j/slides.html>) " >> Pictures/${MD}
   ((numcol++))
   [ ${numcol} -eq 2 ] && {
     printf "|\n" >> Pictures/${MD}

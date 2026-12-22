@@ -102,10 +102,12 @@ output from the Media Web Framework can be accessed at [MEDIA.md](MEDIA.md).
 
 Content in the subfolders can be accessed at:
 
+- [AI Generated Images in AI/Pictures/MEDIA.md](AI/Pictures/MEDIA.md)
+- [AI Generated Videos in AI/Videos/MEDIA.md](AI/Videos/MEDIA.md)
+- [AI Generated Music in AI/Music/MEDIA.md](AI/Music/MEDIA.md)
 - [Images in Pictures/MEDIA.md](Pictures/MEDIA.md)
 - [Videos in Videos/MEDIA.md](Videos/MEDIA.md)
 - [Music in Music/MEDIA.md](Music/MEDIA.md)
 - [Audiobooks in Audiobooks/MEDIA.md](Audiobooks/MEDIA.md)
 - [Movies in Movies/MEDIA.md](Movies/MEDIA.md)
 - [TV in TV/MEDIA.md](TV/MEDIA.md)
-

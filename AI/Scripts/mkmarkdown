@@ -18,10 +18,10 @@ cd ..
 close_table() {
   case $1 in
     1)
-      printf "| | |\n" >> ${MD}
+      printf "| | |\n" >> $2
       ;;
     2)
-      printf "| |\n" >> ${MD}
+      printf "| |\n" >> $2
       ;;
   esac
 }
@@ -33,39 +33,41 @@ if [ -f Music/Nara/I_Will_Be_the_Stillness.mp3 ]; then
   echo "## [AI Generated Music](Music/MEDIA.md)" >> ${MD}
   echo "" >> ${MD}
   echo "- [All AI Generated Music](Music/MEDIA.md)" >> ${MD}
+  echo "# [AI Generated Music](MEDIA.md)" > Music/${MD}
+  echo "" >> Music/${MD}
 else
   echo "## [Music](Music/MEDIA.md)" >> ${MD}
   echo "" >> ${MD}
   echo "- [All Music](Music/MEDIA.md)" >> ${MD}
+  echo "# [Music](MEDIA.md)" > Music/${MD}
+  echo "" >> Music/${MD}
 fi
 echo "" >> ${MD}
+
 echo "| Artist Folder | Artist Folder | Artist Folder |" >> ${MD}
 echo "| ------------- | ------------- | ------------- |" >> ${MD}
+
+echo "| Artist Folder | Artist Folder | Artist Folder |" >> Music/${MD}
+echo "| ------------- | ------------- | ------------- |" >> Music/${MD}
+
 numcol=0
-#while IFS= read -r i; do
-#  [ "$i" == "Music/tmp" ] && continue
-#  [ "$i" == "Music" ] && continue
-#  avi=$(basename "$i")
-#  printf "| [${avi} Songs](<$i/MEDIA.md>) " >> ${MD}
-#  ((numcol++))
-#  [ ${numcol} -eq 3 ] && {
-#    printf "|\n" >> ${MD}
-#    numcol=0
-#  }
-#done < <(find -L Music -type d | sort)
 for i in Music/*; do
   [ "$i" == "Music/tmp" ] && continue
   [ "$i" == "Music/*" ] && continue
   [ -d "$i" ] || continue
   avi=$(basename "$i")
+  j=$(echo "$i" | sed -e "s%Music/%%")
   printf "| [${avi} Songs](<$i/MEDIA.md>) " >> ${MD}
+  printf "| [${avi} Songs](<$j/MEDIA.md>) " >> Music/${MD}
   ((numcol++))
   [ ${numcol} -eq 3 ] && {
     printf "|\n" >> ${MD}
+    printf "|\n" >> Music/${MD}
     numcol=0
   }
 done
-close_table ${numcol}
+close_table ${numcol} ${MD}
+close_table ${numcol} Music/${MD}
 [ -x Scripts/Music/mkmarkdown ] && Scripts/Music/mkmarkdown
 
 # Table of Video models
@@ -74,32 +76,43 @@ if [ -f Videos/Maya/Maya_Thunder_Top_Good.mp4 ]; then
   echo "## [AI Generated Video](Videos/MEDIA.md)" >> ${MD}
   echo "" >> ${MD}
   echo "- [All AI Generated Videos](Videos/MEDIA.md)" >> ${MD}
+  echo "# [AI Generated Video](MEDIA.md)" > Videos/${MD}
+  echo "" >> Videos/${MD}
 else
   echo "## [Video](Videos/MEDIA.md)" >> ${MD}
   echo "" >> ${MD}
   echo "- [All Videos](Videos/MEDIA.md)" >> ${MD}
+  echo "# [Video](MEDIA.md)" > Videos/${MD}
+  echo "" >> Videos/${MD}
 fi
 echo "" >> ${MD}
-echo "| Avatar Videos | Video Slideshow | Avatar Videos | Video Slideshow |" >> ${MD}
-echo "| ------------- | --------------- | ------------- | --------------- |" >> ${MD}
+echo "| Avatar | Avatar |" >> ${MD}
+echo "| ------ | ------ |" >> ${MD}
+echo "| Avatar Videos | Video Slideshow | Avatar Videos | Video Slideshow |" >> Videos/${MD}
+echo "| ------------- | --------------- | ------------- | --------------- |" >> Videos/${MD}
 numcol=0
 while IFS= read -r i; do
   [ "$i" == "Videos/tmp" ] && continue
   [ "$i" == "Videos" ] && continue
   avi=$(basename "$i")
   [ "${avi}" == "Thumbs" ] && continue
+  j=$(echo "$i" | sed -e "s%Videos/%%")
   if [ "${avi}" == "Slideshows" ]; then
     printf "| [Slideshow Videos](<$i/MEDIA.md>) |  " >> ${MD}
+    printf "| [Slideshow Videos](<$j/MEDIA.md>) |  " >> Videos/${MD}
   else
     printf "| [${avi} Videos](<$i/MEDIA.md>) | [${avi} Video Slideshow](<$i/slides.html>) " >> ${MD}
+    printf "| [${avi} Videos](<$j/MEDIA.md>) | [${avi} Video Slideshow](<$j/slides.html>) " >> Videos/${MD}
   fi
   ((numcol++))
   [ ${numcol} -eq 2 ] && {
     printf "|\n" >> ${MD}
+    printf "|\n" >> Videos/${MD}
     numcol=0
   }
 done < <(find -L Videos -type d | sort)
-close_table ${numcol}
+close_table ${numcol} ${MD}
+close_table ${numcol} Videos/${MD}
 echo "" >> ${MD}
 [ -x Scripts/Videos/mkmarkdown ] && Scripts/Videos/mkmarkdown
 
@@ -109,26 +122,36 @@ if [ -f Pictures/Sable/Sable_Port_Ready_Good.jpg  ]; then
   echo "## [AI Generated Images](Pictures/MEDIA.md)" >> ${MD}
   echo "" >> ${MD}
   echo "- [All AI Generated Images](Pictures/MEDIA.md)" >> ${MD}
+  echo "# [AI Generated Images](MEDIA.md)" > Pictures/${MD}
+  echo "" >> Pictures/${MD}
 else
   echo "## [Images](Pictures/MEDIA.md)" >> ${MD}
   echo "" >> ${MD}
   echo "- [All Images](Pictures/MEDIA.md)" >> ${MD}
+  echo "# [Images](MEDIA.md)" > Pictures/${MD}
+  echo "" >> Pictures/${MD}
 fi
 echo "" >> ${MD}
 echo "| Avatar Images | Avatar Slideshow | Avatar Images | Avatar Slideshow |" >> ${MD}
 echo "| ------------- | ---------------- | ------------- | ---------------- |" >> ${MD}
+echo "| Avatar Images | Avatar Slideshow | Avatar Images | Avatar Slideshow |" >> Pictures/${MD}
+echo "| ------------- | ---------------- | ------------- | ---------------- |" >> Pictures/${MD}
 numcol=0
 while IFS= read -r i; do
   [ "$i" == "Pictures/tmp" ] && continue
   [ "$i" == "Pictures" ] && continue
   avi=$(basename "$i")
+  j=$(echo "$i" | sed -e "s%Pictures/%%")
   printf "| [${avi} Images](<$i/MEDIA.md>) | [${avi} Slideshow](<$i/slides.html>) " >> ${MD}
+  printf "| [${avi} Images](<$j/MEDIA.md>) | [${avi} Slideshow](<$j/slides.html>) " >> Pictures/${MD}
   ((numcol++))
   [ ${numcol} -eq 2 ] && {
     printf "|\n" >> ${MD}
+    printf "|\n" >> Pictures/${MD}
     numcol=0
   }
 done < <(find -L Pictures -type d | sort)
-close_table ${numcol}
+close_table ${numcol} ${MD}
+close_table ${numcol} Pictures/${MD}
 echo "" >> ${MD}
 [ -x Scripts/Pictures/mkmarkdown ] && Scripts/Pictures/mkmarkdown
