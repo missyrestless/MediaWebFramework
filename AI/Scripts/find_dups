@@ -1,0 +1,26 @@
+#!/bin/bash
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+
+have_dup=$(type -p fdupes)
+[ "${have_dup}" ] || {
+  echo "ERROR: cannot locate fdupes. Install with 'brew install fdupes'."
+  exit 1
+}
+
+for fd in */find_dups
+do
+  [ "${fd}" == "*/find_dups" ] && continue
+  dir=$(dirname "${fd}")
+  cd "${dir}"
+  echo "Executing find_dups in ${dir} with output in ${dir}/tmp/rmdups"
+  ./find_dups
+  cd ..
+done

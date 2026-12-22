@@ -1,0 +1,34 @@
+#!/bin/bash
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+
+# find . -type f -exec md5sum {} + | sort | uniq -w32 -D > tmp/find-dups.txt
+
+have_dup=$(type -p fdupes)
+[ "${have_dup}" ] || {
+  echo "ERROR: cannot locate fdupes. Install with 'brew install fdupes'."
+  exit 1
+}
+
+[ -d tmp ] || mkdir tmp
+
+[ -d ../../Music ] || {
+  echo "ERROR: cannot locate AI/Music folder. Exiting."
+  exit 1
+}
+
+cd ../../Music
+
+echo "#!/bin/bash" > "${SCRIPT_PATH}"/tmp/rmdups
+echo "" >> "${SCRIPT_PATH}"/tmp/rmdups
+echo "cd .." >> "${SCRIPT_PATH}"/tmp/rmdups
+echo "" >> "${SCRIPT_PATH}"/tmp/rmdups
+
+fdupes -r --exclude='*.html' --exclude='*.md' . >> "${SCRIPT_PATH}"/tmp/rmdups
