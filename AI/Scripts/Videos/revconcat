@@ -87,19 +87,35 @@ cd ../../Videos/${MOV_DIR}
   }
 }
 
+same=
+[ "${VID_0}" == "${VID_1}" ] && same=1
+
 # Double the length of each by concatenating a reversed video with forward audio
 ffmpeg -i ${VID_0} -vf reverse ${RID_0}
-ffmpeg -i ${VID_1} -vf reverse ${RID_1}
+if [ "${same}" ]; then
+  RID_1="${RID_0}"
+else
+  ffmpeg -i ${VID_1} -vf reverse ${RID_1}
+fi
+
 ffmpeg -f concat -safe 0 -i <(printf "file '$PWD/%s'\n" ${VID_0} ${RID_0}) -c copy ${VID_00}
-ffmpeg -f concat -safe 0 -i <(printf "file '$PWD/%s'\n" ${VID_1} ${RID_1}) -c copy ${VID_11}
+if [ "${same}" ]; then
+  VID_11="${VID_00}"
+else
+  ffmpeg -f concat -safe 0 -i <(printf "file '$PWD/%s'\n" ${VID_1} ${RID_1}) -c copy ${VID_11}
+fi
 
-
-# Concatentate and fade transition the doubled videos
-D=1.5
-OFF=$(bc <<< "$(ffprobe -v error -show_entries format=duration -of csv=p=0 ${VID_00}) - $D")
-ffmpeg -i ${VID_00} -i ${VID_11} \
-  -filter_complex "[0:v][1:v]xfade=transition=dissolve:duration=$D:offset=$OFF,format=yuv420p[v];[0:a][1:a]acrossfade=d=$D[a]" \
-  -map "[v]" -map "[a]" ${VID_OUT}
+if [ "${same}" ]; then
+  # Concatentate the doubled videos
+  ffmpeg -i ${VID_00} -i ${VID_11} -filter_complex "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]" -map "[v]" -map "[a]" ${VID_OUT}
+else
+  # Concatentate and fade transition the doubled videos
+  D=1.5
+  OFF=$(bc <<< "$(ffprobe -v error -show_entries format=duration -of csv=p=0 ${VID_00}) - $D")
+  ffmpeg -i ${VID_00} -i ${VID_11} \
+    -filter_complex "[0:v][1:v]xfade=transition=dissolve:duration=$D:offset=$OFF,format=yuv420p[v];[0:a][1:a]acrossfade=d=$D[a]" \
+    -map "[v]" -map "[a]" ${VID_OUT}
+fi
 
 # Clean up intermediary files
 rm -f ${RID_0} ${VID_00} ${RID_1} ${VID_11}
