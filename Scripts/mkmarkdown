@@ -139,3 +139,61 @@ done < <(find -L Pictures -type d | sort)
 close_table ${numcol} Pictures/${MD}
 echo "" >> Pictures/${MD}
 [ -x Scripts/Pictures/mkmarkdown ] && Scripts/Pictures/mkmarkdown
+
+# Generate individual model/artist markdown
+for ctg in Audiobooks Movies Music Pictures TV Videos
+do
+  cd ${ctg}
+  for avi in *
+  do
+    [ -d "${avi}" ] || continue
+    [ "${avi}" == "*" ] && continue
+    [ "${avi}" == "tmp" ] && continue
+    cd "${avi}"
+    echo "# ${avi} ${ctg}" > ${MD}
+    echo "" >> ${MD}
+    echo "- [${avi} ${ctg} List](LIST.md)" >> ${MD}
+    echo "- [${avi} ${ctg} Slideshow](slides.html)" >> ${MD}
+    echo "" >> ${MD}
+    echo "| ${avi} ${ctg} | ${avi} ${ctg} | ${avi} ${ctg} |" >> ${MD}
+    echo "| ------------- | ------------- | ------------- |" >> ${MD}
+    numcol=0
+    case "${ctg}" in
+      AudioBooks|Music)
+        while IFS= read -r i; do
+          j=$(echo "$i" | sed -e "s/.mp4$//" -e "s/.wav$//" -e "s/.mp3$//" -e "s/_/ /g")
+          printf "| [%s](<%s>) " "$j" "$i" >> ${MD}
+          ((numcol++))
+          [ ${numcol} -eq 3 ] && {
+            printf "|\n" >> ${MD}
+            numcol=0
+          }
+        done < <(find -L . -type f \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | sort)
+        ;;
+      Movies|TV|Videos)
+        while IFS= read -r i; do
+          j=$(echo $i | sed -e "s/.mp4$//" -e "s/.m4v$//" -e "s/_/ /g")
+          printf "| [%s](<%s>) " "$j" "$i" >> ${MD}
+          ((numcol++))
+          [ ${numcol} -eq 3 ] && {
+            printf "|\n" >> ${MD}
+            numcol=0
+          }
+        done < <(find -L . -type f \( -name "*.mp4" -o -name "*.m4v" \) | sort)
+        ;;
+      Pictures)
+        while IFS= read -r i; do
+          j=$(echo $i | sed -e "s/.png$//" -e "s/.jpg$//" -e "s/.gif$//" -e "s/_/ /g")
+          printf "| [%s](<%s>) " "$j" "$i" >> ${MD}
+          ((numcol++))
+          [ ${numcol} -eq 3 ] && {
+            printf "|\n" >> ${MD}
+            numcol=0
+          }
+        done < <(find -L . -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.gif" \) | sort)
+        ;;
+    esac
+    cd ..
+  done
+  cd ..
+done

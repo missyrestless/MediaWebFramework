@@ -45,8 +45,7 @@ do
     echo "# Music by ${avi}" > ${MD}
   fi
   echo "" >> ${MD}
-  find -L . -type f \
-    \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | while read j
+  find -L . -type f \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | while read j
   do
     echo "- [$j](<${j}>)" >> ${MD}
   done
