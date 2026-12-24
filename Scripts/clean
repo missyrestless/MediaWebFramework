@@ -1,0 +1,22 @@
+#!/bin/bash
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+TOP=$(dirname "${SCRIPT_PATH}")
+cd "${TOP}"
+
+rm -f .DS_Store */.DS_Store */*/.DS_Store
+
+for sub in AI Audiobooks Movies Music Pictures TV Videos
+do
+  cd "${sub}"
+  while IFS= read -r i; do
+    rm -f "$i"
+  done < <(find . -type f \( -name "MEDIA.md" -o -name "LIST.md" -o -name "slides.md" -o -name "slides.html" \))
+  cd "${TOP}"
+done

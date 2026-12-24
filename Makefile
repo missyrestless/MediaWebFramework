@@ -25,11 +25,10 @@ archive zip:
 	Scripts/mkarchive
 
 clean:
-	rm -f .DS_Store */.DS_Store */*/.DS_Store
+	Scripts/clean
 
 clobber: clean
-	rm -rf Music Videos Pictures
-	rm -f MEDIA.md
+	Scripts/clobber
 
 marp:
 	Scripts/install-marp

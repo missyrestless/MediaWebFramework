@@ -1,0 +1,25 @@
+#!/bin/bash
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+
+if [ "$1" ]; then
+  if [ -d ../$1 ]; then
+    cd ../$1
+  else
+    echo "ERROR: ../$1 does not exist or is not a directory."
+    exit 1
+  fi
+else
+  cd ../Videos
+fi
+
+# Oldest to newest (by modification time)
+find . -type f ! \( -name "*.md" -o -name "*.html" \) -printf '%T@ %t %p\n' \
+  | sort -n | cut -d' ' -f2- | grep -v /Thumbs/

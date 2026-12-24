@@ -1,0 +1,33 @@
+#!/bin/bash
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+TOP=$(dirname "${SCRIPT_PATH}")
+cd "${TOP}"
+
+[ -d AI ] && {
+  cd AI
+  for c in Music Pictures Videos
+  do
+    if [ -L "$c" ]; then
+      rm -f "$c"
+    else
+      echo "AI/$c is not a symbolic link, not removing."
+    fi
+  done
+}
+
+cd "${TOP}"
+for sub in Audiobooks Movies Music Pictures TV Videos
+do
+  if [ -L "${sub}" ]; then
+    rm -f "${sub}"
+  else
+    echo "${sub} is not a symbolic link, not removing."
+  fi
+done
