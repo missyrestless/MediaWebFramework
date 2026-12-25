@@ -61,6 +61,7 @@ zip ${PRODUCT}/${PRODUCT}-${VERSION}.zip \
     ${PRODUCT}/gaia.scss \
     ${PRODUCT}/Enhancements.md \
     ${PRODUCT}/Makefile \
+    ${PRODUCT}/AI/Scripts \
     ${PRODUCT}/Scripts \
     ${PRODUCT}/Snippets
 

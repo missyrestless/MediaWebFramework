@@ -12,20 +12,22 @@ have_real=$(type -p realpath)
 [ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
 
 usage() {
-  printf "\nUsage: revconcat [-a folder_1/video_1] [-b folder_2/video_2]"
+  printf "\nUsage: revconcat [-a folder_1/video_1] [-b folder_2/video_2] [-n]"
   printf "\nor"
-  printf "\nUsage: revconcat [-a video_1] [-b video_2] [-d folder]"
+  printf "\nUsage: revconcat [-a video_1] [-b video_2] [-d folder] [-n]"
   printf "\nWhere:"
   printf "\n\t-a video_1 specifies the first video to reverse and double"
   printf "\n\t-b video_2 specifies the second video to reverse and double"
-  printf "\n\t-d folder specifies the subfolder in Videos where the videos can be found\n"
+  printf "\n\t-d folder specifies the subfolder in Videos where the videos can be found"
+  printf "\n\t-n indicates no dissolve\n"
   exit 1
 }
 
+DISS=1
 MOV_DIR=
 VID_0=
 VID_1=
-while getopts ":a:b:d:hu" flag; do
+while getopts ":a:b:d:hnu" flag; do
   case $flag in
     a)
       VID_0="$OPTARG"
@@ -35,6 +37,9 @@ while getopts ":a:b:d:hu" flag; do
       ;;
     d)
       MOV_DIR="$OPTARG"
+      ;;
+    n)
+      DISS=
       ;;
     h|u)
       usage
@@ -109,12 +114,17 @@ if [ "${same}" ]; then
   # Concatentate the doubled videos
   ffmpeg -i ${VID_00} -i ${VID_11} -filter_complex "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]" -map "[v]" -map "[a]" ${VID_OUT}
 else
-  # Concatentate and fade transition the doubled videos
-  D=1.5
-  OFF=$(bc <<< "$(ffprobe -v error -show_entries format=duration -of csv=p=0 ${VID_00}) - $D")
-  ffmpeg -i ${VID_00} -i ${VID_11} \
-    -filter_complex "[0:v][1:v]xfade=transition=dissolve:duration=$D:offset=$OFF,format=yuv420p[v];[0:a][1:a]acrossfade=d=$D[a]" \
-    -map "[v]" -map "[a]" ${VID_OUT}
+  if [ "${DISS}" ]; then
+    # Concatentate and fade transition the doubled videos
+    D=1.5
+    OFF=$(bc <<< "$(ffprobe -v error -show_entries format=duration -of csv=p=0 ${VID_00}) - $D")
+    ffmpeg -i ${VID_00} -i ${VID_11} \
+      -filter_complex "[0:v][1:v]xfade=transition=dissolve:duration=$D:offset=$OFF,format=yuv420p[v];[0:a][1:a]acrossfade=d=$D[a]" \
+      -map "[v]" -map "[a]" ${VID_OUT}
+  else
+    # Concatentate the doubled videos, no fade transition
+    ffmpeg -i ${VID_00} -i ${VID_11} -filter_complex "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]" -map "[v]" -map "[a]" ${VID_OUT}
+  fi
 fi
 
 # Clean up intermediary files
