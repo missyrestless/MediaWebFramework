@@ -48,6 +48,9 @@ do
   printf "| [AI ${ctg} List](AI/${ctg}/${LI}) |\n" >> ${MD}
 done
 
+printf "| [Keynotes Table](Keynote/${MD}) " >> ${MD}
+printf "| [Keynotes List](Keynote/${LI}) |\n" >> ${MD}
+
 for ctg in Audiobooks Music
 do
   printf "| [${ctg} Table](${ctg}/${MD}) " >> ${MD}
@@ -124,9 +127,11 @@ echo "" >> Pictures/${MD}
 echo "| Model Images | Model Slideshow | Model Images | Model Slideshow |" >> Pictures/${MD}
 echo "| ------------ | --------------- | ------------ | --------------- |" >> Pictures/${MD}
 numcol=0
-while IFS= read -r i; do
+for i in Pictures/*
+do
   [ "$i" == "Pictures/tmp" ] && continue
-  [ "$i" == "Pictures" ] && continue
+  [ "$i" == "Pictures/*" ] && continue
+  [ -d "$i" ] || continue
   j=$(echo "$i" | sed -e "s%Pictures/%%")
   avi=$(basename "$i")
   printf "| [${avi} Images](<$j/${MD}>) | [${avi} Slideshow](<$j/slides.html>) " >> Pictures/${MD}
@@ -135,7 +140,7 @@ while IFS= read -r i; do
     printf "|\n" >> Pictures/${MD}
     numcol=0
   }
-done < <(find -L Pictures -type d | sort)
+done
 close_table ${numcol} Pictures/${MD}
 echo "" >> Pictures/${MD}
 [ -x Scripts/Pictures/mkmarkdown ] && Scripts/Pictures/mkmarkdown
@@ -169,6 +174,7 @@ do
             numcol=0
           }
         done < <(find -L . -type f \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | sort)
+        close_table ${numcol} ${MD}
         ;;
       Movies|TV|Videos)
         while IFS= read -r i; do
@@ -180,6 +186,7 @@ do
             numcol=0
           }
         done < <(find -L . -type f \( -name "*.mp4" -o -name "*.m4v" \) | sort)
+        close_table ${numcol} ${MD}
         ;;
       Pictures)
         while IFS= read -r i; do
@@ -191,9 +198,40 @@ do
             numcol=0
           }
         done < <(find -L . -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.gif" \) | sort)
+        close_table ${numcol} ${MD}
         ;;
     esac
     cd ..
   done
   cd ..
 done
+
+cd "${SCRIPT_PATH}"
+cd ..
+
+# Generate Keynote slide presentation markdown
+[ -d Keynote/HTML ] && {
+  cd Keynote
+  echo "# Keynote Slide Presentations" > ${MD}
+  echo "" >> ${MD}
+  echo "| Presentation | Presentation | Presentation |" >> ${MD}
+  echo "| ------------ | ------------ | ------------ |" >> ${MD}
+  echo "# Keynote Slide Presentations" > ${LI}
+  echo "" >> ${LI}
+  numcol=0
+  for avi in HTML/*
+  do
+    [ "${avi}" == "HTML/*" ] && continue
+    [ "${avi}" == "HTML/tmp" ] && continue
+    [ -f "${avi}/index.html" ] || continue
+    nam=$(basename "${avi}")
+    printf "| [%s](<%s>) " "${nam}" "${avi}/index.html" >> ${MD}
+    echo "- [%s](<%s>) " "${nam}" "${avi}/index.html" >> ${LI}
+    ((numcol++))
+    [ ${numcol} -eq 3 ] && {
+      printf "|\n" >> ${MD}
+      numcol=0
+    }
+  done
+  close_table ${numcol} ${MD}
+}

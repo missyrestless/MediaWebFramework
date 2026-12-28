@@ -88,18 +88,15 @@ usage() {
 }
 
 run_rsync() {
-  if [ "${tell}" ]; then
-    echo "rsync $*"
-  else
-    rsync $*
-  fi
+  echo "rsync $*"
+  [ "${tell}" ] || rsync $*
 }
 
 if [ -f "${__AI__}" ]; then
   MEDIA="AI"
 else
   if [ -f "${_REAL_}" ]; then
-    MEDIA="Real"
+    MEDIA="."
   else
     echo "Cannot locate identifying media. Exiting."
     exit 1

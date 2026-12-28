@@ -22,10 +22,6 @@ LIN_DEST="/path/to/Linux/Directory"
 #
 ## END Site Customization
 
-MOVS="Videos"
-MUSE="Music"
-PICS="Pictures"
-
 platform=$(uname -s)
 if [ "${platform}" == "Darwin" ]; then
   # Mac destination folders
@@ -88,18 +84,15 @@ usage() {
 }
 
 run_rsync() {
-  if [ "${tell}" ]; then
-    echo "rsync $*"
-  else
-    rsync $*
-  fi
+  echo "rsync $*"
+  [ "${tell}" ] || rsync $*
 }
 
 if [ -f "${__AI__}" ]; then
   MEDIA="AI"
 else
   if [ -f "${_REAL_}" ]; then
-    MEDIA="Real"
+    MEDIA="."
   else
     echo "Cannot locate identifying media. Exiting."
     exit 1
@@ -144,27 +137,22 @@ shift $(( OPTIND - 1 ))
   exit 1
 }
 
-if [ "${pull}" ]; then
-  if [ "${lofile}" ]; then
-    run_rsync -a -H --delete "${LDEST}/${MEDIA}/${MOVS}/" "${MOVS}"
-    run_rsync -a -H --delete "${LDEST}/${MEDIA}/${MUSE}/" "${MUSE}"
-    run_rsync -a -H --delete "${LDEST}/${MEDIA}/${PICS}/" "${PICS}"
+for CTG in Audiobooks Movies Pictures TV
+do
+  if [ "${pull}" ]; then
+    if [ "${lofile}" ]; then
+      run_rsync -a -H --delete "${LDEST}/${MEDIA}/${CTG}/" "${CTG}"
+    else
+      run_rsync -a -H --delete "${HST}:${RDEST}/${MEDIA}/${CTG}/" "${CTG}"
+    fi
   else
-    run_rsync -a -H --delete "${HST}:${RDEST}/${MEDIA}/${MOVS}/" "${MOVS}"
-    run_rsync -a -H --delete "${HST}:${RDEST}/${MEDIA}/${MUSE}/" "${MUSE}"
-    run_rsync -a -H --delete "${HST}:${RDEST}/${MEDIA}/${PICS}/" "${PICS}"
+    # Sync to local volume
+    [ "${lofile}" ] && {
+      run_rsync -a -H --delete "${CTG}/" "${LDEST}/${MEDIA}/${CTG}"
+    }
+    # Sync to remote storage
+    [ "${remote}" ] && {
+      run_rsync -a -H --delete "${CTG}/" "${HST}:${RDEST}/${MEDIA}/${CTG}"
+    }
   fi
-else
-  # Sync to local volume
-  [ "${lofile}" ] && {
-    run_rsync -a -H --delete "${MOVS}/" "${LDEST}/${MEDIA}/${MOVS}"
-    run_rsync -a -H --delete "${MUSE}/" "${LDEST}/${MEDIA}/${MUSE}"
-    run_rsync -a -H --delete "${PICS}/" "${LDEST}/${MEDIA}/${PICS}"
-  }
-  # Sync to remote storage
-  [ "${remote}" ] && {
-    run_rsync -a -H --delete "${MOVS}/" "${HST}:${RDEST}/${MEDIA}/${MOVS}"
-    run_rsync -a -H --delete "${MUSE}/" "${HST}:${RDEST}/${MEDIA}/${MUSE}"
-    run_rsync -a -H --delete "${PICS}/" "${HST}:${RDEST}/${MEDIA}/${PICS}"
-  }
-fi
+done

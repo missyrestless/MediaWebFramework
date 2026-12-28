@@ -109,5 +109,6 @@ Content in the subfolders can be accessed at:
 - [Videos in Videos/MEDIA.md](Videos/MEDIA.md)
 - [Music in Music/MEDIA.md](Music/MEDIA.md)
 - [Audiobooks in Audiobooks/MEDIA.md](Audiobooks/MEDIA.md)
+- [Keynote presentations in Keynote/MEDIA.md](Keynote/MEDIA.md)
 - [Movies in Movies/MEDIA.md](Movies/MEDIA.md)
 - [TV in TV/MEDIA.md](TV/MEDIA.md)

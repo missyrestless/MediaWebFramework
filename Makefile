@@ -44,6 +44,7 @@ sum:
 
 sync:
 	AI/Scripts/SyncMedia
+	Scripts/SyncMedia
 
 thumbs:
 	Scripts/Videos/mkthumbs
