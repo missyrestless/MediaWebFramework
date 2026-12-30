@@ -12,22 +12,31 @@ have_real=$(type -p realpath)
 [ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
 
 usage() {
-  printf "\nUsage: revconcat [-a folder_1/video_1] [-b folder_2/video_2] [-n]"
+  printf "\nUsage: revconcat [-a folder_1/video_1] [-b folder_2/video_2] [-n] [-v]"
   printf "\nor"
   printf "\nUsage: revconcat [-a video_1] [-b video_2] [-d folder] [-n]"
   printf "\nWhere:"
   printf "\n\t-a video_1 specifies the first video to reverse and double"
   printf "\n\t-b video_2 specifies the second video to reverse and double"
   printf "\n\t-d folder specifies the subfolder in Videos where the videos can be found"
-  printf "\n\t-n indicates no dissolve\n"
+  printf "\n\t-n indicates no dissolve"
+  printf "\n\t-v indicates video only, no audio\n"
   exit 1
 }
 
+strip_audio() {
+  # Mute the audio stream rather than stripping it
+  ffmpeg -i $1 -f lavfi -i anullsrc -c:v copy -map 0:v -map 1:a -shortest /tmp/vid$$.mp4
+  cp /tmp/vid$$.mp4 $1
+  rm -f /tmp/vid$$.mp4
+}
+
+AUDIO=
 DISS=1
 MOV_DIR=
 VID_0=
 VID_1=
-while getopts ":a:b:d:hnu" flag; do
+while getopts ":a:b:d:hnuv" flag; do
   case $flag in
     a)
       VID_0="$OPTARG"
@@ -40,6 +49,9 @@ while getopts ":a:b:d:hnu" flag; do
       ;;
     n)
       DISS=
+      ;;
+    v)
+      AUDIO="-an"
       ;;
     h|u)
       usage
@@ -96,12 +108,20 @@ same=
 [ "${VID_0}" == "${VID_1}" ] && same=1
 
 # Double the length of each by concatenating a reversed video with forward audio
-ffmpeg -i ${VID_0} -vf reverse ${RID_0}
+ffmpeg -i ${VID_0} -vf reverse ${AUDIO} ${RID_0}
 if [ "${same}" ]; then
   RID_1="${RID_0}"
 else
-  ffmpeg -i ${VID_1} -vf reverse ${RID_1}
+  ffmpeg -i ${VID_1} -vf reverse ${AUDIO} ${RID_1}
 fi
+
+# If video only specified, strip audio from input file(s)
+[ "${AUDIO}" ] && {
+  strip_audio ${VID_0}
+  [ "${VID_0}" == "${VID_1}" ] || {
+    strip_audio ${VID_1}
+  }
+}
 
 ffmpeg -f concat -safe 0 -i <(printf "file '$PWD/%s'\n" ${VID_0} ${RID_0}) -c copy ${VID_00}
 if [ "${same}" ]; then
