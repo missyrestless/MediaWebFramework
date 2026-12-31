@@ -10,6 +10,14 @@ all: clean
 	Scripts/Videos/updthumbs
 	Scripts/Videos/mkslides
 	Scripts/Pictures/mkslides
+	Scripts/JP_Erotica/mkslides
+	Scripts/KindGirls/mkslides
+	Scripts/Wallhaven/mkslides
+	Scripts/Femjoy/Videos/updthumbs
+	Scripts/Femjoy/Videos/mkslides
+	Scripts/X-Art/Pictures/mkslides
+	Scripts/X-Art/Videos/updthumbs
+	Scripts/X-Art/Videos/mkslides
 	Scripts/mkmarkdown
 
 ai:

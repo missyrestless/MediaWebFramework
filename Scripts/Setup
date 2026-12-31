@@ -27,7 +27,9 @@ else
   fi
 fi
 
-for folder in AI/Music AI/Pictures AI/Videos Audiobooks Keynote Movies Music Videos Pictures TV
+for folder in AI/Music AI/Pictures AI/Videos \
+              Audiobooks Femjoy JP_Erotica Keynote KindGirls \
+              Movies Music Pictures TV Videos Wallhaven X-Art
 do
   if [ -L "${folder}" ]; then
     rm -f "${folder}"

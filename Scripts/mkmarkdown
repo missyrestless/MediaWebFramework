@@ -117,36 +117,39 @@ do
 done
 
 # Table of Image models
-printf "| [Images Table](Pictures/${MD}) " >> ${MD}
-printf "| [Images List](Pictures/${LI}) |\n" >> ${MD}
-
-echo "# Images" >> Pictures/${MD}
-echo "" >> Pictures/${MD}
-echo "- [All Images](${MD})" >> Pictures/${MD}
-echo "" >> Pictures/${MD}
-echo "| Model Images | Model Slideshow | Model Images | Model Slideshow |" >> Pictures/${MD}
-echo "| ------------ | --------------- | ------------ | --------------- |" >> Pictures/${MD}
-numcol=0
-for i in Pictures/*
+for ctg in Pictures JP_Erotica KindGirls Wallhaven X-Art/Pictures
 do
-  [ "$i" == "Pictures/tmp" ] && continue
-  [ "$i" == "Pictures/*" ] && continue
-  [ -d "$i" ] || continue
-  j=$(echo "$i" | sed -e "s%Pictures/%%")
-  avi=$(basename "$i")
-  printf "| [${avi} Images](<$j/${MD}>) | [${avi} Slideshow](<$j/slides.html>) " >> Pictures/${MD}
-  ((numcol++))
-  [ ${numcol} -eq 2 ] && {
-    printf "|\n" >> Pictures/${MD}
-    numcol=0
-  }
+  printf "| [Images Table](${ctg}/${MD}) " >> ${MD}
+  printf "| [Images List](${ctg}/${LI}) |\n" >> ${MD}
+
+  echo "# Images" >> ${ctg}/${MD}
+  echo "" >> ${ctg}/${MD}
+  echo "- [All Images](${MD})" >> ${ctg}/${MD}
+  echo "" >> ${ctg}/${MD}
+  echo "| Model Images | Model Slideshow | Model Images | Model Slideshow |" >> ${ctg}/${MD}
+  echo "| ------------ | --------------- | ------------ | --------------- |" >> ${ctg}/${MD}
+  numcol=0
+  for i in ${ctg}/*
+  do
+    [ "$i" == "${ctg}/tmp" ] && continue
+    [ "$i" == "${ctg}/*" ] && continue
+    [ -d "$i" ] || continue
+    j=$(echo "$i" | sed -e "s%${ctg}/%%")
+    avi=$(basename "$i")
+    printf "| [${avi} Images](<$j/${MD}>) | [${avi} Slideshow](<$j/slides.html>) " >> ${ctg}/${MD}
+    ((numcol++))
+    [ ${numcol} -eq 2 ] && {
+      printf "|\n" >> ${ctg}/${MD}
+      numcol=0
+    }
+  done
+  close_table ${numcol} ${ctg}/${MD}
+  echo "" >> ${ctg}/${MD}
+  [ -x Scripts/${ctg}/mkmarkdown ] && Scripts/${ctg}/mkmarkdown
 done
-close_table ${numcol} Pictures/${MD}
-echo "" >> Pictures/${MD}
-[ -x Scripts/Pictures/mkmarkdown ] && Scripts/Pictures/mkmarkdown
 
 # Generate individual model/artist markdown
-for ctg in Audiobooks Movies Music Pictures TV Videos
+for ctg in Audiobooks Movies Music Pictures TV Videos Femjoy/Videos JP_Erotica KindGirls Wallhaven X-Art/Pictures X-Art/Videos
 do
   cd ${ctg}
   for avi in *
@@ -176,7 +179,7 @@ do
         done < <(find -L . -type f \( -name "*.mp4" -o -name "*.wav" -o -name "*.mp3" \) | sort)
         close_table ${numcol} ${MD}
         ;;
-      Movies|TV|Videos)
+      Movies|TV|Videos|Femjoy/Videos|X-Art/Videos)
         while IFS= read -r i; do
           j=$(echo $i | sed -e "s/.mp4$//" -e "s/.m4v$//" -e "s/_/ /g")
           printf "| [%s](<%s>) " "$j" "$i" >> ${MD}
@@ -187,8 +190,10 @@ do
           }
         done < <(find -L . -type f \( -name "*.mp4" -o -name "*.m4v" \) | sort)
         close_table ${numcol} ${MD}
+        [ "${ctg}" == "X-Art/Videos" ] && cd ..
+        [ "${ctg}" == "Femjoy/Videos" ] && cd ..
         ;;
-      Pictures)
+      Pictures|JP_Erotica|KindGirls|Wallhaven|X-Art/Pictures)
         while IFS= read -r i; do
           j=$(echo $i | sed -e "s/.png$//" -e "s/.jpg$//" -e "s/.gif$//" -e "s/_/ /g")
           printf "| [%s](<%s>) " "$j" "$i" >> ${MD}
@@ -199,6 +204,7 @@ do
           }
         done < <(find -L . -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.gif" \) | sort)
         close_table ${numcol} ${MD}
+        [ "${ctg}" == "X-Art/Pictures" ] && cd ..
         ;;
     esac
     cd ..

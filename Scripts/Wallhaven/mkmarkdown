@@ -1,0 +1,48 @@
+#!/bin/bash
+
+# Output markdown filename
+MD="LIST.md"
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+cd "${SCRIPT_PATH}"
+[ -d ../../Wallhaven ] || mkdir -p ../../Wallhaven
+cd ../../Wallhaven
+
+echo "# Images" > ${MD}
+echo "" >> ${MD}
+echo "## Images" >> ${MD}
+echo "" >> ${MD}
+for avi in *
+do
+  [ -d "${avi}" ] || continue
+  [ "${avi}" == "*" ] && continue
+  [ "${avi}" == "tmp" ] && continue
+  echo "## [${avi}](<${avi}/${MD}>)" >> ${MD}
+  echo "" >> ${MD}
+  echo "- [${avi} Slideshow](<${avi}/slides.html>)" >> ${MD}
+  find -L "${avi}" -type f \
+    \( -name "*.png" -o -name "*.jpg" -o -name "*.gif" \) | while read i
+  do
+    echo "- [$i](<${i}>)" >> ${MD}
+  done
+  echo "" >> ${MD}
+  cd "${avi}"
+  echo "# Images of ${avi}" > ${MD}
+  echo "" >> ${MD}
+  echo "- [${avi} Slideshow](slides.html)" >> ${MD}
+  echo "" >> ${MD}
+  find -L . -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.gif" \) | while read j
+  do
+    echo "## [$j](<${j}>)" >> ${MD}
+    echo "" >> ${MD}
+    echo "![$j](<${j}>)" >> ${MD}
+    echo "" >> ${MD}
+  done
+  cd ..
+done

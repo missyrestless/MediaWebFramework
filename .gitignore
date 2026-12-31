@@ -9,6 +9,11 @@ Audiobooks
 Keynote
 Movies
 TV
+JP_Erotica
+KindGirls
+Wallhaven
+Femjoy
+X-Art
 MEDIA.md
 Scripts/SyncMedia
 AI/Scripts/SyncMedia
@@ -22,6 +27,11 @@ AI/Scripts/SyncMedia
 !Scripts/Audiobooks
 !Scripts/Movies
 !Scripts/TV
+!Scripts/Femjoy/Videos/
+!Scripts/X-Art/Videos/
+!Scripts/JP_Erotica
+!Scripts/KindGirls
+!Scripts/Wallhaven
 !Snippets/Videos/
 !Snippets/Music/
 !Snippets/Pictures/
