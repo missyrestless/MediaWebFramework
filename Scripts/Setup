@@ -27,8 +27,8 @@ else
   fi
 fi
 
-for folder in AI/Music AI/Pictures AI/Videos \
-              Audiobooks Femjoy JP_Erotica Keynote KindGirls \
+for folder in AI/Music AI/Pictures AI/Videos Audiobooks \
+              Elite_Babes Femjoy JP_Erotica Keynote KindGirls \
               Movies Music Pictures TV Videos Wallhaven X-Art
 do
   if [ -L "${folder}" ]; then

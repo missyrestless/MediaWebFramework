@@ -14,7 +14,7 @@ cd "${SCRIPT_PATH}"
 [ -d ../../KindGirls ] || mkdir -p ../../KindGirls
 cd ../../KindGirls
 
-echo "# Images" > ${MD}
+echo "# KindGirls Images" > ${MD}
 echo "" >> ${MD}
 echo "## Images" >> ${MD}
 echo "" >> ${MD}
@@ -33,7 +33,7 @@ do
   done
   echo "" >> ${MD}
   cd "${avi}"
-  echo "# Images of ${avi}" > ${MD}
+  echo "# KindGirls images of ${avi}" > ${MD}
   echo "" >> ${MD}
   echo "- [${avi} Slideshow](slides.html)" >> ${MD}
   echo "" >> ${MD}

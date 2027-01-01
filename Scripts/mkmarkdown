@@ -117,7 +117,7 @@ do
 done
 
 # Table of Image models
-for ctg in Pictures JP_Erotica KindGirls Wallhaven X-Art/Pictures
+for ctg in Pictures Elite_Babes JP_Erotica KindGirls Wallhaven X-Art/Pictures
 do
   printf "| [Images Table](${ctg}/${MD}) " >> ${MD}
   printf "| [Images List](${ctg}/${LI}) |\n" >> ${MD}
@@ -149,7 +149,8 @@ do
 done
 
 # Generate individual model/artist markdown
-for ctg in Audiobooks Movies Music Pictures TV Videos Femjoy/Videos JP_Erotica KindGirls Wallhaven X-Art/Pictures X-Art/Videos
+for ctg in Audiobooks Movies Music Pictures TV Videos Femjoy/Videos Elite_Babes \
+           JP_Erotica KindGirls Wallhaven X-Art/Pictures X-Art/Videos
 do
   cd ${ctg}
   for avi in *
@@ -193,7 +194,7 @@ do
         [ "${ctg}" == "X-Art/Videos" ] && cd ..
         [ "${ctg}" == "Femjoy/Videos" ] && cd ..
         ;;
-      Pictures|JP_Erotica|KindGirls|Wallhaven|X-Art/Pictures)
+      Pictures|Elite_Babes|JP_Erotica|KindGirls|Wallhaven|X-Art/Pictures)
         while IFS= read -r i; do
           j=$(echo $i | sed -e "s/.png$//" -e "s/.jpg$//" -e "s/.gif$//" -e "s/_/ /g")
           printf "| [%s](<%s>) " "$j" "$i" >> ${MD}

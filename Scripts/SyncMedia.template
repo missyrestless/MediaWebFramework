@@ -5,6 +5,16 @@
 ## BEGIN Site Customization
 ## Adjust these to suit your platforms and sync paths <-- ADJUST FILE PATHS, DESTINATIONS, HOSTS
 #
+# Top-level directories to sync
+SDIRS="AI Audiobooks Elite_Babes Femjoy JP_Erotica Keynote KindGirls Movies Pictures TV Videos Wallhaven X-Art"
+#
+# Paths to sync folders on two systems
+# If only using one rsync backup then leave the second blank
+MAC_SRC="/Path/To/Mac/Source/Folder"
+LIN_SRC="/path/to/Linux/Source/Directory"
+MAC_DEST="/Path/To/Mac/Destination/Folder"
+LIN_DEST="/path/to/Linux/Destination/Directory"
+
 #  Media files in the Framework that an be used to identify AI vs Real media hierarchies
 __AI__="Path_to_AI_media_file"
 _REAL_="Path_to_Real_media_file"
@@ -14,22 +24,21 @@ LIN_HOST="__Linux_IP_or_Hostname"
 MAC_HOST="__Mac_IP_or_Hostname"
 LIN_USER="__Linux_Rsync_User"
 MAC_USER="__Mac_Rsync_User"
-
-# Paths to sync folders on two systems
-# If only using one rsync backup then leave the second blank
-MAC_DEST="/Path/To/Mac/Folder"
-LIN_DEST="/path/to/Linux/Directory"
 #
 ## END Site Customization
 
 platform=$(uname -s)
 if [ "${platform}" == "Darwin" ]; then
+  # Mac source folder
+  SRC="${MAC_SRC}"
   # Mac destination folders
   LDEST="${MAC_DEST}"
   RDEST="${LIN_DEST}"
   # Mac user@host
   HST="${LIN_USER}@${LIN_HOST}"
 else
+  # Linux source folder
+  SRC="${LIN_SRC}"
   # Linux destination folders
   LDEST="${LIN_DEST}"
   RDEST="${MAC_DEST}"
@@ -69,13 +78,17 @@ SCRIPT_PATH="$(
 have_real=$(type -p realpath)
 [ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
 
-cd "${SCRIPT_PATH}"
-cd ..
+[ -d "${SRC}" ] || {
+  echo "ERROR: ${SRC} does not exist or is not a directory. Exiting."
+  exit 1
+}
+cd "${SRC}"
 
 usage() {
-  printf "\nUsage: SyncMedia [-h] [-n] [-l] [-p] [-r]"
+  printf "\nUsage: SyncMedia [-d directory] [-h] [-n] [-l] [-p] [-r]"
   printf "\nWhere:"
   printf "\n\t-n indicates dry-run, tell me what you would do without doing anything"
+  printf "\n\t-d directory specifies a top-level folder to sync, disregarding the rest"
   printf "\n\t-l indicates local sync only"
   printf "\n\t-p indicates pull rather than push sync (modifies MediaWebFramework/[Videos Music Pictures]"
   printf "\n\t-r indicates remote sync only"
@@ -84,8 +97,14 @@ usage() {
 }
 
 run_rsync() {
-  echo "rsync $*"
-  [ "${tell}" ] || rsync $*
+  # Run as root locally
+  if [ "${lofile}" ]; then
+    echo "sudo rsync $*"
+    [ "${tell}" ] || sudo rsync $*
+  else
+    echo "rsync $*"
+    [ "${tell}" ] || rsync $*
+  fi
 }
 
 if [ -f "${__AI__}" ]; then
@@ -103,8 +122,11 @@ pull=
 lofile=1
 remote=1
 tell=
-while getopts ":nlprhu" flag; do
+while getopts ":d:nlprhu" flag; do
   case $flag in
+    d)
+      SDIRS="${OPTARG}"
+      ;;
     l)
       lofile=1
       remote=
@@ -137,22 +159,22 @@ shift $(( OPTIND - 1 ))
   exit 1
 }
 
-for CTG in Audiobooks Movies Pictures TV
+for CTG in ${SDIRS}
 do
   if [ "${pull}" ]; then
     if [ "${lofile}" ]; then
-      run_rsync -a -H --delete "${LDEST}/${MEDIA}/${CTG}/" "${CTG}"
+      run_rsync -a -H --delete "${LDEST}/${CTG}/" "${SRC}/${CTG}"
     else
-      run_rsync -a -H --delete "${HST}:${RDEST}/${MEDIA}/${CTG}/" "${CTG}"
+      run_rsync -a -H --delete "${HST}:${RDEST}/${CTG}/" "${SRC}/${CTG}"
     fi
   else
     # Sync to local volume
     [ "${lofile}" ] && {
-      run_rsync -a -H --delete "${CTG}/" "${LDEST}/${MEDIA}/${CTG}"
+      run_rsync -a -H --delete "${SRC}/${CTG}/" "${LDEST}/${CTG}"
     }
     # Sync to remote storage
     [ "${remote}" ] && {
-      run_rsync -a -H --delete "${CTG}/" "${HST}:${RDEST}/${MEDIA}/${CTG}"
+      run_rsync -a -H --delete "${SRC}/${CTG}/" "${HST}:${RDEST}/${CTG}"
     }
   fi
 done

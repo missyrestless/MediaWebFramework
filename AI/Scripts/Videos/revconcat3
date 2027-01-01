@@ -1,0 +1,158 @@
+#!/bin/bash
+#
+# revconcat3 - double the length of each by concatenating a reversed video with forward audio
+#              then concatenate with dissolve the three doubled & reversed videos
+#
+
+SCRIPT_PATH="$(
+  cd "$(dirname "$0")"
+  pwd -P
+)"
+have_real=$(type -p realpath)
+[ "${have_real}" ] && SCRIPT_PATH="$(realpath $SCRIPT_PATH)"
+
+usage() {
+  printf "\nUsage: revconcat3 [-a dir/video_1] [-b dir/video_2] [-c dir/video_3] [-n] [-v]"
+  printf "\nor"
+  printf "\nUsage: revconcat3 [-a video_1] [-b video_2] [-c video_3] [-d folder] [-n]"
+  printf "\nWhere:"
+  printf "\n\t-a video_1 specifies the first video to reverse and double"
+  printf "\n\t-b video_2 specifies the second video to reverse and double"
+  printf "\n\t-c video_3 specifies the third video to reverse and double"
+  printf "\n\t-d folder specifies the subfolder in Videos where the videos can be found"
+  printf "\n\t-n indicates no dissolve"
+  printf "\n\t-v indicates video only, no audio\n"
+  exit 1
+}
+
+strip_audio() {
+  # Mute the audio stream rather than stripping it
+  ffmpeg -i $1 -f lavfi -i anullsrc -c:v copy -map 0:v -map 1:a -shortest /tmp/vid$$.mp4
+  cp /tmp/vid$$.mp4 $1
+  rm -f /tmp/vid$$.mp4
+}
+
+AUDIO=
+DISS=1
+MOV_DIR=
+VID_0=
+VID_1=
+VID_2=
+while getopts ":a:b:c:d:hnuv" flag; do
+  case $flag in
+    a)
+      VID_0="$OPTARG"
+      ;;
+    b)
+      VID_1="$OPTARG"
+      ;;
+    c)
+      VID_2="$OPTARG"
+      ;;
+    d)
+      MOV_DIR="$OPTARG"
+      ;;
+    n)
+      DISS=
+      ;;
+    v)
+      AUDIO="-an"
+      ;;
+    h|u)
+      usage
+      ;;
+    \?)
+      echo "Invalid option: $flag"
+      usage
+      ;;
+  esac
+done
+shift $(( OPTIND - 1 ))
+
+[ "${MOV_DIR}" ] || {
+  if [ "${VID_0}" ]; then
+    MOV_DIR=$(dirname "${VID_0}")
+    VID_0=$(basename "${VID_0}")
+  else
+    MOV_DIR="Rebel"
+  fi
+}
+
+[ "${VID_0}" ] || VID_0="Rebel_Thunder_Rug_1.mp4"
+[ "${VID_1}" ] || VID_1="Rebel_Thunder_Rug_2.mp4"
+[ "${VID_2}" ] || VID_2="Rebel_Thunder_Rug_3.mp4"
+RID_0="${VID_0}R.mp4"
+VID_00="${VID_0}0.mp4"
+RID_1="${VID_1}R.mp4"
+VID_11="${VID_1}1.mp4"
+RID_2="${VID_2}R.mp4"
+VID_22="${VID_2}2.mp4"
+VID_OUT="${VID_0}_Double_Reverse.mp4"
+
+cd "${SCRIPT_PATH}"
+[ -d ../../Videos/${MOV_DIR} ] || {
+  echo "ERROR: cannot locate Videos/${MOV_DIR} folder"
+  exit 1
+}
+
+cd ../../Videos/${MOV_DIR}
+
+[ -f "${VID_0}" ] || {
+  VID_0="${MOV_DIR}/${VID_0}"
+  [ -f "${VID_0}" ] || {
+    echo "ERROR: cannot locate ${VID_0}"
+    exit 1
+  }
+}
+[ -f "${VID_1}" ] || {
+  VID_1="${MOV_DIR}/${VID_1}"
+  [ -f "${VID_1}" ] || {
+    echo "ERROR: cannot locate ${VID_1}"
+    exit 1
+  }
+}
+[ -f "${VID_2}" ] || {
+  VID_2="${MOV_DIR}/${VID_2}"
+  [ -f "${VID_2}" ] || {
+    echo "ERROR: cannot locate ${VID_2}"
+    exit 1
+  }
+}
+
+# Double the length of each by concatenating a reversed video with forward audio
+ffmpeg -i ${VID_0} -vf reverse ${AUDIO} ${RID_0}
+ffmpeg -i ${VID_1} -vf reverse ${AUDIO} ${RID_1}
+ffmpeg -i ${VID_2} -vf reverse ${AUDIO} ${RID_2}
+
+# If video only specified, strip audio from input file(s)
+[ "${AUDIO}" ] && {
+  strip_audio ${VID_0}
+  strip_audio ${VID_1}
+  strip_audio ${VID_2}
+}
+
+ffmpeg -f concat -safe 0 -i <(printf "file '$PWD/%s'\n" ${VID_0} ${RID_0}) -c copy ${VID_00}
+ffmpeg -f concat -safe 0 -i <(printf "file '$PWD/%s'\n" ${VID_1} ${RID_1}) -c copy ${VID_11}
+ffmpeg -f concat -safe 0 -i <(printf "file '$PWD/%s'\n" ${VID_2} ${RID_2}) -c copy ${VID_22}
+
+if [ "${DISS}" ]; then
+  # Concatentate and fade transition the doubled videos
+  D=1.0
+  LEN0=$(bc <<< "$(ffprobe -v error -show_entries format=duration -of csv=p=0 ${VID_00})")
+  LEN1=$(bc <<< "$(ffprobe -v error -show_entries format=duration -of csv=p=0 ${VID_11})")
+  OFF1=$(echo "${LEN0} - ${D}" | bc)
+  OFF2=$(echo "${LEN0} + ${LEN1} - ${D}" | bc)
+
+  ffmpeg -i ${VID_00} -i ${VID_11} -i ${VID_22} \
+    -filter_complex "[0:v][1:v]xfade=transition=dissolve:duration=$D:offset=${OFF1}[v01];[v01][2:v]xfade=transition=dissolve:duration=$D:offset=${OFF2}[outv];[0:a][1:a]acrossfade=d=1[a01];[a01][2:a]acrossfade=d=1[outa]" \
+    -map "[outv]" -map "[outa]" -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac ${VID_OUT}
+else
+  # Concatentate the doubled videos, no fade transition
+  ffmpeg -i ${VID_00} -i ${VID_11} -i ${VID_22} \
+    -filter_complex "[0:v][0:a][1:v][1:a][2:v][2:a]concat=n=3:v=1:a=1[v][a]" \
+    -map "[v]" -map "[a]" -c:v libx264 -crf 23 -c:a aac ${VID_OUT}
+
+fi
+
+# Clean up intermediary files
+rm -f ${RID_0} ${VID_00} ${RID_1} ${VID_11} ${RID_2} ${VID_22}

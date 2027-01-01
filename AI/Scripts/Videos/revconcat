@@ -69,12 +69,12 @@ shift $(( OPTIND - 1 ))
     MOV_DIR=$(dirname "${VID_0}")
     VID_0=$(basename "${VID_0}")
   else
-    MOV_DIR="Katrine"
+    MOV_DIR="Rebel"
   fi
 }
 
-[ "${VID_0}" ] || VID_0="Katrine_Fucking_0.mp4"
-[ "${VID_1}" ] || VID_1="Katrine_Fucking_1.mp4"
+[ "${VID_0}" ] || VID_0="Rebel_Thunder_Rug_2.mp4"
+[ "${VID_1}" ] || VID_1="Rebel_Thunder_Rug_3.mp4"
 RID_0="${VID_0}R.mp4"
 VID_00="${VID_0}0.mp4"
 RID_1="${VID_1}R.mp4"
